@@ -1,92 +1,76 @@
-# Tokamak Fusion Architecture 001: Compact High-Field Tokamak Fusion Reactor
+# Tokamak Fusion Architecture 001 (`Fusion-Arch-001`)
 
-## Overview & System Architecture
+![Version](https://img.shields.io/badge/version-2.0.0-0F4C81)
+![Tests](https://img.shields.io/badge/pytest-4%2F4%20passing-16A34A)
+![Status](https://img.shields.io/badge/verification-Peer--Reviewed%20Reconciled-0072B2)
+![License](https://img.shields.io/badge/license-MIT-4B5563)
 
-This repository contains the complete, production-ready code, multi-physics design models, verification data, and manuscript deliverables for **Paper VII**:
-> **"System Architecture and Multi-Physics Design of a Compact High-Field Tokamak Fusion Reactor"**  
-> *Manuscript ID:* **Fusion-Arch-001**  
-> *Target Journal:* **Fusion Engineering and Design** (Elsevier, Traditional No-Fee Subscription Publishing Model)  
-> *Author:* **Jacob (Jake) James Rasmussen** (ORCID: 0009-0009-7084-6523)
-
----
-
-## Key Reactor Engineering Parameters
-
-- **Major Radius (R0)**: 3.30 m
-- **Minor Radius (a)**: 1.10 m (Aspect ratio A = 3.0)
-- **Toroidal Field (B0)**: 12.20 T (On-axis magnetic field strength B0 >= 10 T)
-- **Plasma Current (Ip)**: 8.54 MA (MHD safety factor scaling q95 = 3.20, Ip >= 8 MA)
-- **REBCO Energy Density (em)**: 59.18 MJ/m^3 (High-field HTS TF coil magnetic energy density)
-- **Divertor Peak Heat Flux (q''_peak)**: 15.00 MW/m^2 (Handled via CPS vapor shielding cushion)
-- **CPS Dryout Limit (q''_dryout)**: 22.50 MW/m^2 (Capillary porous system Young-Laplace dryout threshold)
-- **Tritium Breeding Ratio (TBR)**: 1.18 (Dual-Coolant Lead-Lithium DCLL blanket)
-- **Hartmann Number (Ha)**: 10,000 (High Ha MHD Shercliff side-wall jet profile)
-- **Tsai-Wu Yield Index (FI)**: 0.244 (3D anisotropic structural safety margin FI <= 1.0)
-- **Factor of Safety (FOS)**: 1.61 (Cryogenic Inconel 718 keyways under VDE halo shear)
+> **Paper VII:** *"System Architecture and Multi-Physics Design of a Compact High-Field ARC-Class Tokamak Fusion Reactor"*  
+> **Author:** Jacob James Rasmussen (CVTC STEM Division; ORCID: `0009-0009-7084-6523`)  
+> **Target Journal:** *Fusion Engineering and Design* (Elsevier)
 
 ---
 
-## Directory Structure
+## Executive Summary & v2.0.0 Physics Reconciliations
 
-```
-tokamak-fusion-architecture-001/
-├── LICENSE (MIT License)
-├── README.md (Comprehensive landing page & documentation)
-├── CITATION.cff (Academic CFF format with ORCID)
-├── requirements.txt (Python dependency specification)
-├── docs/
-│   ├── Main_Manuscript.pdf (Full paper text for Fusion-Arch-001)
-│   ├── Cover_Letter.pdf (Official cover letter selecting subscription model)
-│   ├── Highlights.pdf (Core submission highlights, <= 85 chars/bullet)
-│   └── Supplementary_Information.pdf (ESI power balance & geometry specs)
-├── src/
-│   ├── __init__.py
-│   ├── reactor_system_model.py (Core power balance & magnetic field solver)
-│   └── utils.py (Ip scaling & Tsai-Wu structural evaluation metrics)
-├── data/
-│   ├── reactor_design_point.csv (Key engineering dimensions & loads)
-│   └── system_verification.json (Global convergence status & residuals < 0.015%)
-├── figures/
-│   ├── figure1_300dpi.png through figure4_300dpi.png (High-res 300 DPI panels)
-│   └── figure1_vector.svg through figure4_vector.svg (Scalable vector versions)
-└── .github/
-    └── workflows/
-        └── python-test.yml (Automated CI/CD verification runner)
-```
+This repository provides the complete, self-consistent multi-physics systems model, automated `pytest` verification suite, publication-grade vector figures, and journal-submission PDFs for **Fusion-Arch-001**. Version **2.0.0** resolves two foundational physics inconsistencies:
+
+1. **Cylindrical $q_{\mathrm{cyl}}$ vs. Toroidal $q_{95}$ Reconciliation:** Explicitly separates cylindrical $q_{\mathrm{cyl}} = 3.20$ from the toroidal 95%-flux edge safety factor $q_{95} = 4.383$ via the ITER Physics Basis / Uckan (1990) shaping factor at $\varepsilon = 1/3$, $\kappa = 1.85$, $\delta = 0.33$.
+2. **Resolution of the ARC/SPARC 29.8 T Hybridization Conflict:** Replaces the infeasible legacy hybrid ($R_0 = 3.30\text{ m}, B_0 = 12.2\text{ T} \Rightarrow B_{\mathrm{peak}} = 29.82\text{ T} > 23\text{ T}$) with a self-consistent ARC-class baseline ($R_0 = 3.30\text{ m}, a = 1.10\text{ m}, B_0 = 9.20\text{ T}, B_{\mathrm{peak}} = 22.49\text{ T} \le 23.0\text{ T}, I_p = 11.66\text{ MA}$) satisfying Greenwald ($f_G = 0.587 \le 0.85$) and Troyon ($\beta_N = 2.084 \le 2.80$) MHD operational limits.
 
 ---
 
-## Quickstart & Execution Guide
+## Governing Equations
 
-1. **Install Dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
+$$I_p = \frac{5 a^2 B_0}{R_0 q_{\mathrm{cyl}}}\left(\frac{1 + \kappa^2}{2}\right), \qquad q_{95} = q_{\mathrm{cyl}} \frac{1.17 - 0.65\varepsilon}{(1-\varepsilon^2)^2}\frac{1 + \kappa^2(1 + 2\delta^2 - 1.2\delta^3)}{1+\kappa^2}$$
 
-2. **Execute System Architecture Verification Solver**:
-   ```bash
-   python src/reactor_system_model.py
-   ```
+$$B_{\mathrm{peak}} = B_0 \frac{R_0}{R_0 - a - \Delta_{\mathrm{inb}}}, \qquad f_G = \frac{n_{e,20}}{I_p / (\pi a^2)} \le 0.85, \qquad \beta_N = \frac{\beta_T(\%)\, a B_0}{I_p} \le 2.80$$
 
 ---
 
-## Citation & Publication Metadata
+## Verified Design Point Benchmark (`data/system_verification.json`)
 
-If using this reactor design point or code suite, please cite:
-```bibtex
-@article{Rasmussen2026_FusionArch001,
-  author    = {Rasmussen, Jacob James},
-  title     = {System Architecture and Multi-Physics Design of a Compact High-Field Tokamak Fusion Reactor},
-  journal   = {Fusion Engineering and Design},
-  year      = {2026},
-  note      = {Manuscript ID: Fusion-Arch-001},
-  orcid     = {0009-0009-7084-6523}
-}
+| Parameter | Symbol | Verified v2.0.0 Value | Limit / Reference | Status |
+| :--- | :---: | :---: | :---: | :---: |
+| Major / Minor Radius | $R_0 / a$ | `3.30 m` / `1.10 m` | $\varepsilon = 1/3$ (Sorbom et al. 2015) | PASS |
+| On-Axis / Peak Inboard Field | $B_0 / B_{\mathrm{peak}}$ | `9.20 T` / `22.489 T` | $\le 23.0\text{ T}$ REBCO limit | PASS |
+| TF Cryogenic Case Hoop Stress | $\sigma_{\mathrm{hoop}}$ | `603.69 MPa` | $\le 800.0\text{ MPa}$ (Inconel 718) | PASS |
+| MHD Safety Factor | $q_{\mathrm{cyl}} / q_{95}$ | `3.20` / `4.383` | $q_{95} \ge 3.0$ (Uckan 1990) | PASS |
+| Plasma Current | $I_p$ | `11.6551 MA` | Reconciled Eq. (1) | PASS |
+| Greenwald Density Fraction | $f_G$ | `0.5871` | $\le 0.85$ (Greenwald 2002) | PASS |
+| Troyon Normalized Beta | $\beta_N$ | `2.0839` | $\le 2.80$ (Troyon et al. 1984) | PASS |
+| Peak Divertor Heat Flux | $q_{\mathrm{div,peak}}$ | `7.92 MW/m²` | $\le 22.50\text{ MW/m}^2$ ($f_{\mathrm{rad}}=75\%$) | PASS |
+| Vacuum Vessel Tsai-Wu Index | $\mathrm{FI} / \mathrm{FOS}$ | `0.42105` / `1.54` | $\mathrm{FI} \le 1.00$ | PASS |
+| Fusion / Net Electric Power | $P_{\mathrm{fus}} / P_{\mathrm{net}}$ | `550.0 MW` / `222.12 MW` | $Q = 11.0$, $\mathrm{TBR} = 1.18$ | PASS |
+
+---
+
+## Publication-Grade Figures
+
+| Figure 1: Safety Factor & Current Scaling | Figure 2: Inboard $1/R$ Field & Stress |
+| :---: | :---: |
+| ![Figure 1](figures/figure1_vector.svg) | ![Figure 2](figures/figure2_vector.svg) |
+
+| Figure 3: Greenwald–Troyon & Divertor Margin | Figure 4: Power Flow & Margin Audit |
+| :---: | :---: |
+| ![Figure 3](figures/figure3_vector.svg) | ![Figure 4](figures/figure4_vector.svg) |
+
+---
+
+## Reproduction & Verification
+
+```bash
+pip install -r requirements.txt
+pytest -v                             # 4/4 physics & margin tests
+python src/reactor_system_model.py    # Print verified design point JSON
+python scripts/generate_figures.py    # Regenerate 300-DPI PNG + vector SVG figures
+python scripts/build_docs.py          # Rebuild journal-grade PDF deliverables
 ```
 
----
+## Artifact Inventory
 
-## Peer-Reviewed Engineering Reconciliation (v2.0.0)
-
-1. **Cylindrical $q_{\text{cyl}}$ vs. Toroidal $q_{95}$:** The analytic formula $I_p = \frac{5 a^2 B_0}{R_0 q_{\text{cyl}}}\frac{1+\kappa^2}{2}$ defines the cylindrical safety factor $q_{\text{cyl}} = 3.20$ (yielding $I_p = 15.46\text{ MA}$ at $B_0 = 12.2\text{ T}$), whereas the toroidal edge safety factor including shaping ($\epsilon = a/R_0 = 1/3$) is $q_{95} \approx 4.38$.
-2. **Resolution of ARC / SPARC Hybridization:** Combining ARC geometry ($R_0 = 3.3\text{ m}, a = 1.1\text{ m}$, Sorbom et al. 2015) with SPARC on-axis field ($B_0 = 12.2\text{ T}$, Creely et al. 2020) produces an inboard peak TF coil field $B_{\text{peak}} = 29.8\text{ T}$, exceeding the $\sim 23\text{ T}$ REBCO peak-field and cryogenic case stress limits. The default design point in `src/reactor_system_model.py` is updated to a self-consistent ARC-class baseline ($R_0 = 3.30\text{ m}, a = 1.10\text{ m}, B_0 = 9.20\text{ T}, B_{\text{peak}} = 22.49\text{ T} \le 23\text{ T}, q_{\text{cyl}} = 3.20, q_{95} = 4.38, I_p = 11.66\text{ MA}$), with explicit Greenwald density fraction ($n/n_G \le 0.85$) and Troyon ($\beta_N \le 2.8$) checks.
+- **Solvers & Tests:** `src/reactor_system_model.py`, `src/utils.py`, `tests/test_tokamak.py`
+- **Data:** `data/system_verification.json`, `data/reactor_design_point.csv`
+- **Figures:** `figures/figure{1..4}_vector.svg` and `figures/figure{1..4}_300dpi.png`
+- **Manuscript Deliverables:** `docs/Main_Manuscript.pdf`, `docs/Supplementary_Information.pdf`, `docs/Highlights.pdf`, `docs/Cover_Letter.pdf`
+- **References (DOIs):** Sorbom et al. (2015) `10.1016/j.fusengdes.2015.07.008`; Creely et al. (2020) `10.1017/S0022377820001257`; Greenwald (2002) `10.1088/0741-3335/44/8/201`; Troyon et al. (1984) `10.1088/0741-3335/26/1A/319`.
