@@ -71,6 +71,7 @@ python scripts/build_docs.py          # Rebuild journal-grade PDF deliverables
 
 - **Solvers & Tests:** `src/reactor_system_model.py`, `src/utils.py`, `tests/test_tokamak.py`
 - **Data:** `data/system_verification.json`, `data/reactor_design_point.csv`
+- **Shared Physical Constants (schema v2.1.0):** `data/shared_physical_constants.json` — canonical, versioned SI constants, unit conversions, Martelli et al. (2019) Pb-17Li properties, REBCO 23 T peak-field limit, and the ARC-class reference geometry, mirrored byte-identically across `fusion-cross-domain-simulation-suite`, `paper-I`–`paper-IV`, and `tokamak-fusion-architecture-001` (Pass 4, 2026-12-24).
 - **Figures:** `figures/figure{1..4}_vector.svg` (300-DPI PNGs `figures/figure{1..4}_300dpi.png` via `scripts/generate_figures.py`)
 - **Manuscript Deliverables:** `docs/Main_Manuscript.pdf`, `docs/Supplementary_Information.pdf`, `docs/Highlights.pdf`, `docs/Cover_Letter.pdf` (generated locally via `scripts/build_docs.py`; not tracked in git)
 
