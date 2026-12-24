@@ -1,0 +1,21 @@
+{
+  "title": "tokamak-fusion-architecture-001: System Architecture and Multi-Physics Design of a Compact High-Field ARC-Class Tokamak",
+  "description": "<p>Multi-physics systems model, pytest verification suite, vector figures, and manuscript sources for a compact high-field ARC-class tokamak fusion reactor architecture (Fusion-Arch-001).</p>",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Rasmussen, Jacob James",
+      "affiliation": "Chippewa Valley Technical College (STEM Division)",
+      "orcid": "0009-0009-7084-6523"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "fusion energy",
+    "tokamak",
+    "ARC",
+    "systems design",
+    "reactor architecture"
+  ],
+  "access_right": "open"
+}
