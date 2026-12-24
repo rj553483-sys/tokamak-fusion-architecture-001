@@ -5,10 +5,10 @@
 ![Status](https://img.shields.io/badge/verification-Self--Consistent%200D%20ARC-0072B2)
 ![License](https://img.shields.io/badge/license-MIT-4B5563)
 [![CI](https://github.com/rj553483-sys/tokamak-fusion-architecture-001/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/tokamak-fusion-architecture-001/actions/workflows/python-test.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610740.svg)](https://doi.org/10.5281/zenodo.25610740)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610740.svg)](https://doi.org/10.5281/zenodo.25610740) | Concept DOI: [`10.5281/zenodo.25610739`](https://doi.org/10.5281/zenodo.25610739)
 
 > **Paper VII:** *"System Architecture and Multi-Physics Design of a Compact High-Field ARC-Class Tokamak Fusion Reactor"*  
-> **Author:** Jacob James Rasmussen (CVTC STEM Division; ORCID: `0009-0009-7084-6523`)  
+> **Author:** Jacob J. Rasmussen — Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA (ORCID: `0009-0009-7084-6523`)  
 > **Target Journal:** *Fusion Engineering and Design* (Elsevier)
 
 > [!NOTE]

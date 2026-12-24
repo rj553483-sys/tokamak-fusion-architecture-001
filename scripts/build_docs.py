@@ -30,12 +30,12 @@ def build_main_manuscript():
 <span class="meta-short">Compact High-Field ARC-Class Tokamak Architecture</span>
 <div class="journal-bar">
   <span>Fusion Engineering and Design — Full Technical Manuscript</span>
-  <span>Version 2.0.0 | December 23, 2026</span>
+  <span>v3.0.0 | December 24, 2026</span>
 </div>
 <h1 class="paper-title">System Architecture and Multi-Physics Design of a Compact High-Field ARC-Class Tokamak Fusion Reactor</h1>
 <div class="author-block">
-  <strong>Jacob James Rasmussen</strong><sup>1,*</sup><br/>
-  <sup>1</sup>STEM Division, Chippewa Valley Technical College (CVTC), Eau Claire, WI, USA &nbsp;|&nbsp; ORCID: 0009-0009-7084-6523
+  <strong>Jacob J. Rasmussen</strong> &nbsp;|&nbsp; ORCID: 0009-0009-7084-6523<br/>
+  Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA
 </div>
 
 <div class="abstract-box">
@@ -45,7 +45,7 @@ def build_main_manuscript():
 </div>
 
 <h2>1. Introduction &amp; Peer-Reviewed Physics Reconciliation</h2>
-<p>Compact high-field tokamaks leverage the steep scaling of fusion power density with toroidal magnetic field (<em>P</em><sub>fus</sub>/<em>V</em> &propto; <em>B</em><sub>0</sub><sup>4</sup> at fixed &beta;<sub>N</sub>) to reduce reactor volume by nearly an order of magnitude relative to conventional low-temperature superconducting (LTS) designs such as ITER. However, aggressive compactness introduces tight geometric and electromagnetic coupling across the inboard radial build. A frequent error in preliminary scoping studies is to combine the major radius of an ARC-class pilot plant (<em>R</em><sub>0</sub> = 3.30 m; Sorbom et al., 2015) with the on-axis field of a smaller SPARC-class burning-plasma experiment (<em>B</em><sub>0</sub> = 12.2 T; Creely et al., 2020) without enforcing the 1/<em>R</em> inboard TF leg peak-field constraint.</p>
+<p>Compact high-field tokamaks leverage the steep scaling of fusion power density with toroidal magnetic field (<em>P</em><sub>fus</sub>/<em>V</em> &propto; <em>B</em><sub>0</sub><sup>4</sup> at fixed &beta;<sub>N</sub>) to reduce reactor volume by nearly an order of magnitude relative to conventional low-temperature superconducting (LTS) designs such as ITER. However, aggressive compactness introduces tight geometric and electromagnetic coupling across the inboard radial build. A frequent error in preliminary scoping studies is to combine the major radius of an ARC-class pilot plant (<em>R</em><sub>0</sub> = 3.30 m; Sorbom et al., 2015 [1]) with the on-axis field of a smaller SPARC-class burning-plasma experiment (<em>B</em><sub>0</sub> = 12.2 T; Creely et al., 2020 [2]) without enforcing the 1/<em>R</em> inboard TF leg peak-field constraint.</p>
 <p>With an inboard radial build of &Delta;<sub>inb</sub> = 0.85 m (accounting for first wall, breeding/shielding blanket, vacuum vessel, thermal shield, and cryostat gap), the inboard TF coil leg sits at <em>R</em><sub>inb</sub> = <em>R</em><sub>0</sub> &minus; <em>a</em> &minus; &Delta;<sub>inb</sub> = 1.35 m. Applying <em>B</em><sub>0</sub> = 12.2 T at <em>R</em><sub>0</sub> = 3.30 m forces <em>B</em><sub>peak</sub> = 29.82 T (+29.7% above the ~23 T REBCO engineering ceiling) and drives cryogenic case hoop stresses to 1,061 MPa, violating the 800 MPa structural allowable of Inconel 718 / Nitronic-50. Simultaneously, conflating the cylindrical safety factor <em>q</em><sub>cyl</sub> with the toroidal edge safety factor <em>q</em><sub>95</sub> understates MHD stability margins by ~37% at &epsilon; = 1/3.</p>
 
 <h2>2. Governing Equations &amp; Multi-Physics Methodology</h2>
@@ -74,7 +74,7 @@ def build_main_manuscript():
 
 <div class="fig-block">
   <img src="{f1}" alt="Figure 1" />
-  <div class="fig-caption"><strong>Figure 1.</strong> (a) Explicit reconciliation of cylindrical <em>q</em><sub>cyl</sub> = 3.20 with toroidal <em>q</em><sub>95</sub>(&epsilon;) via the ITER Physics Basis shaping factor (Eq. 2), comparing published ARC (<em>a</em> = 1.13 m, <em>I</em><sub>p</sub> = 7.80 MA, <em>q</em><sub>95</sub> = 7.11) against the explicit <em>a</em> = 1.10 m sensitivity mode (<em>I</em><sub>p</sub> = 11.66 MA, <em>q</em><sub>95</sub> = 4.38). (b) Plasma current scaling <em>I</em><sub>p</sub>(<em>B</em><sub>0</sub>) contrasting the infeasible legacy ARC/SPARC hybrid (29.82 T) against the reconciled ARC baseline (<em>B</em><sub>0</sub> = 9.20 T, <em>B</em><sub>peak</sub> = 23.00 T).</div>
+  <div class="fig-caption"><strong>Figure 1.</strong> (a) Explicit reconciliation of cylindrical <em>q</em><sub>cyl</sub> ({V['q_cyl']:.2f} for ARC; 3.20 for the <em>a</em> = 1.10 m sensitivity mode) with toroidal <em>q</em><sub>95</sub>(&epsilon;) via the ITER Physics Basis shaping factor [5] (Eq. 2), comparing published ARC (<em>a</em> = 1.13 m, <em>I</em><sub>p</sub> = 7.80 MA, <em>q</em><sub>95</sub> = 7.11) against the explicit <em>a</em> = 1.10 m sensitivity mode (<em>I</em><sub>p</sub> = 11.66 MA, <em>q</em><sub>95</sub> = 4.38). (b) Plasma current scaling <em>I</em><sub>p</sub>(<em>B</em><sub>0</sub>) contrasting the infeasible legacy ARC/SPARC hybrid (29.82 T) against the reconciled ARC baseline (<em>B</em><sub>0</sub> = 9.20 T, <em>B</em><sub>peak</sub> = 23.00 T).</div>
 </div>
 
 <h2>3. Verification Results &amp; Quantitative Design Point</h2>
@@ -87,30 +87,30 @@ def build_main_manuscript():
   <tbody>
     <tr><td>Major / Minor Radius</td><td><em>R</em><sub>0</sub> / <em>a</em></td><td>{V['R0_m']:.2f} m / {V['a_m']:.2f} m</td><td>&epsilon; = 0.342 (ARC Table 1)</td><td>—</td><td><span class="pass-badge">VERIFIED</span></td></tr>
     <tr><td>On-Axis Toroidal Field</td><td><em>B</em><sub>0</sub></td><td>{V['B0_T']:.2f} T</td><td>&le; 9.41 T (at 23 T leg)</td><td>97.8%</td><td><span class="pass-badge">PASS</span></td></tr>
-    <tr><td>Inboard REBCO Peak Field</td><td><em>B</em><sub>peak</sub></td><td>{V['peak_coil_field_T']:.3f} T</td><td>&le; 23.00 T</td><td>97.8%</td><td><span class="pass-badge">PASS</span></td></tr>
-    <tr><td>Cryogenic TF Case Hoop Stress</td><td>&sigma;<sub>hoop</sub></td><td>{V['coil_hoop_stress_MPa']:.2f} MPa</td><td>&le; 800.0 MPa</td><td>75.5%</td><td><span class="pass-badge">PASS</span></td></tr>
+    <tr><td>Inboard REBCO Peak Field</td><td><em>B</em><sub>peak</sub></td><td>{V['peak_coil_field_T']:.3f} T</td><td>&le; 23.00 T</td><td>{100*V['peak_coil_field_T']/23.0:.1f}%</td><td><span class="pass-badge">PASS</span></td></tr>
+    <tr><td>Cryogenic TF Case Hoop Stress</td><td>&sigma;<sub>hoop</sub></td><td>{V['coil_hoop_stress_MPa']:.2f} MPa</td><td>&le; 800.0 MPa</td><td>{100*V['coil_hoop_stress_MPa']/800.0:.1f}%</td><td><span class="pass-badge">PASS</span></td></tr>
     <tr><td>Cylindrical / Toroidal Safety Factor</td><td><em>q</em><sub>cyl</sub> / <em>q</em><sub>95</sub></td><td>{V['q_cyl']:.2f} / {V['q95_toroidal']:.3f}</td><td><em>q</em><sub>95</sub> &ge; 3.0</td><td>Safe</td><td><span class="pass-badge">PASS</span></td></tr>
     <tr><td>Plasma Current</td><td><em>I</em><sub>p</sub></td><td>{V['Ip_MA']:.4f} MA</td><td>Reconciled Eq. (1)</td><td>—</td><td><span class="pass-badge">VERIFIED</span></td></tr>
-    <tr><td>Greenwald Density Fraction</td><td><em>f</em><sub>G</sub></td><td>{V['greenwald_fraction']:.4f}</td><td>&le; 0.85</td><td>69.1%</td><td><span class="pass-badge">PASS</span></td></tr>
-    <tr><td>Troyon Normalized Beta</td><td>&beta;<sub>N</sub></td><td>{V['troyon_beta_N']:.4f}</td><td>&le; 2.80</td><td>74.4%</td><td><span class="pass-badge">PASS</span></td></tr>
+    <tr><td>Greenwald Density Fraction</td><td><em>f</em><sub>G</sub></td><td>{V['greenwald_fraction']:.4f}</td><td>&le; 0.85</td><td>{100*V['greenwald_fraction']/0.85:.1f}%</td><td><span class="pass-badge">PASS</span></td></tr>
+    <tr><td>Troyon Normalized Beta</td><td>&beta;<sub>N</sub></td><td>{V['troyon_beta_N']:.4f}</td><td>&le; 2.80</td><td>{100*V['troyon_beta_N']/2.80:.1f}%</td><td><span class="pass-badge">PASS</span></td></tr>
     <tr><td>Peak Divertor Heat Flux (<em>f</em><sub>rad</sub> = 75%)</td><td><em>q</em><sub>div,peak</sub></td><td>{V['P_div_peak_MW_m2']:.2f} MW/m&sup2;</td><td>&le; 22.50 MW/m&sup2;</td><td>{100*V['P_div_peak_MW_m2']/V['q_dryout_limit_MW_m2']:.1f}%</td><td><span class="pass-badge">PASS</span></td></tr>
-    <tr><td>Vacuum Vessel Tsai-Wu Failure Index</td><td>FI / FOS</td><td>{V['Tsai_Wu_FI']:.5f} / {V['Tsai_Wu_FOS']:.2f}</td><td>FI &le; 1.00</td><td>42.1%</td><td><span class="pass-badge">PASS</span></td></tr>
+    <tr><td>Vacuum Vessel Tsai-Wu Failure Index</td><td>FI / FOS</td><td>{V['Tsai_Wu_FI']:.5f} / {V['Tsai_Wu_FOS']:.2f}</td><td>FI &le; 1.00</td><td>{100*V['Tsai_Wu_FI']:.1f}%</td><td><span class="pass-badge">PASS</span></td></tr>
     <tr><td>Fusion / Gross / Net Electric Power</td><td><em>P</em><sub>fus</sub> / <em>P</em><sub>gross</sub> / <em>P</em><sub>net</sub></td><td>{V['P_fusion_MW']:.0f} / {V['P_elec_gross_MW']:.2f} / {V['P_elec_net_MW']:.2f} MW</td><td><em>Q</em> = {V['Q_gain']:.2f} (IPB98), TBR = {V['TBR_assumed_target']} (assumed)</td><td>Net Positive</td><td><span class="pass-badge">PASS</span></td></tr>
   </tbody>
 </table>
 
 <div class="fig-block">
   <img src="{f2}" alt="Figure 2" />
-  <div class="fig-caption"><strong>Figure 2.</strong> (a) 1/<em>R</em> toroidal field decay across the radial build demonstrating that the reconciled <em>B</em><sub>0</sub> = 9.20 T design remains below the 23.0 T inboard REBCO limit at <em>R</em><sub>inb</sub> = 1.35 m, whereas the legacy 12.2 T hybrid reaches 29.82 T. (b) Inboard cryogenic case hoop stress and magnetic pressure showing 24.5% structural margin below the 800 MPa Inconel 718 / Nitronic-50 allowable.</div>
+  <div class="fig-caption"><strong>Figure 2.</strong> (a) 1/<em>R</em> toroidal field decay across the radial build demonstrating that the reconciled <em>B</em><sub>0</sub> = 9.20 T design remains below the 23.0 T inboard REBCO limit at <em>R</em><sub>inb</sub> = 1.35 m, whereas the legacy 12.2 T hybrid reaches 29.82 T. (b) Inboard cryogenic case hoop stress and magnetic pressure showing {100*(1 - V['coil_hoop_stress_MPa']/800.0):.1f}% structural margin below the 800 MPa Inconel 718 / Nitronic-50 allowable.</div>
 </div>
 
 <div class="fig-block">
   <img src="{f3}" alt="Figure 3" />
-  <div class="fig-caption"><strong>Figure 3.</strong> (a) Greenwald–Troyon MHD operational stability envelope showing Fusion-Arch-001 (<em>f</em><sub>G</sub> = 0.587, &beta;<sub>N</sub> = 2.084) comfortably inside the H-mode window relative to ARC, SPARC, and ITER. (b) Divertor exhaust heat flux versus radiated fraction <em>f</em><sub>rad</sub>, showing a 2.84&times; thermal margin at <em>f</em><sub>rad</sub> = 75%.</div>
+  <div class="fig-caption"><strong>Figure 3.</strong> (a) Greenwald–Troyon MHD operational stability envelope showing Fusion-Arch-001 (<em>f</em><sub>G</sub> = {V['greenwald_fraction']:.3f}, &beta;<sub>N</sub> = {V['troyon_beta_N']:.3f}) comfortably inside the H-mode window relative to ARC, SPARC, and ITER. (b) Divertor exhaust heat flux versus radiated fraction <em>f</em><sub>rad</sub>, showing a {V['q_dryout_limit_MW_m2']/V['P_div_peak_MW_m2']:.2f}&times; thermal margin at <em>f</em><sub>rad</sub> = 75%.</div>
 </div>
 
 <h2>4. Physical Discussion, Nuances &amp; Limitations</h2>
-<p><strong>Electromagnetic vs. Confinement Trade-Off:</strong> Lowering <em>B</em><sub>0</sub> from 12.2 T to 9.20 T reduces inboard magnetic pressure <em>P</em><sub>mag</sub> = <em>B</em><sub>peak</sub>&sup2;/(2&mu;<sub>0</sub>) by 43.1% (from 353.8 MPa to 201.2 MPa), bringing thin-shell case hoop stress down from 1,061 MPa to 603.7 MPa. While fusion power density scales as <em>B</em><sub>0</sub><sup>4</sup> at fixed &beta;<sub>N</sub>, operating at &beta;<sub>N</sub> = {V['troyon_beta_N']:.3f} (&le; 2.80 Troyon no-wall limit) and <em>f</em><sub>G</sub> = {V['greenwald_fraction']:.3f} (&le; 0.85 Greenwald boundary) yields a Bosch &amp; Hale (1992) profile-averaged fusion power of <em>P</em><sub>fus</sub> = {V['P_fusion_MW']:.2f} MW and IPB98(y,2) gain <em>Q</em> = {V['Q_gain']:.2f} in a {V['plasma_volume_m3']:.1f} m&sup3; plasma volume.</p>
+<p><strong>Electromagnetic vs. Confinement Trade-Off:</strong> Lowering <em>B</em><sub>0</sub> from 12.2 T to 9.20 T reduces inboard magnetic pressure <em>P</em><sub>mag</sub> = <em>B</em><sub>peak</sub>&sup2;/(2&mu;<sub>0</sub>) by 43.1% (from 353.8 MPa to 201.2 MPa), bringing thin-shell case hoop stress down from 1,061 MPa to {V['coil_hoop_stress_MPa']:.2f} MPa. While fusion power density scales as <em>B</em><sub>0</sub><sup>4</sup> at fixed &beta;<sub>N</sub>, operating at &beta;<sub>N</sub> = {V['troyon_beta_N']:.3f} (&le; 2.80 Troyon no-wall limit [4]) and <em>f</em><sub>G</sub> = {V['greenwald_fraction']:.3f} (&le; 0.85 Greenwald boundary [3]) yields a Bosch &amp; Hale (1992) profile-averaged fusion power of <em>P</em><sub>fus</sub> = {V['P_fusion_MW']:.2f} MW and IPB98(y,2) gain <em>Q</em> = {V['Q_gain']:.2f} in a {V['plasma_volume_m3']:.1f} m&sup3; plasma volume.</p>
 <p><strong>Divertor Detachment &amp; Blanket Coupling:</strong> At conducted loss power <em>P</em><sub>loss</sub> = {V['P_loss_MW']:.1f} MW, maintaining <em>q</em><sub>div,peak</sub> = {V['P_div_peak_MW_m2']:.2f} MW/m&sup2; requires 75% core+SOL radiative dissipation (<em>f</em><sub>rad</sub> = 0.75) via neon/argon impurity seeding and a 5&times; flux expansion at a 1.5&deg; grazing angle. If radiative detachment degrades below <em>f</em><sub>rad</sub> &approx; 29%, peak heat flux crosses the 22.5 MW/m&sup2; dryout threshold. Future 2D SOLPS-ITER edge transport and 3D neutronics (OpenMC) coupling will refine local TBR and divertor strike-point margins.</p>
 
 <div class="fig-block">
@@ -138,10 +138,10 @@ def build_supplementary():
 <span class="meta-short">Derivations, Sensitivity Audit &amp; Reproducibility</span>
 <div class="journal-bar">
   <span>Fusion Engineering and Design — Supplementary Information</span>
-  <span>Version 2.0.0 | December 23, 2026</span>
+  <span>v3.0.0 | December 24, 2026</span>
 </div>
 <h1 class="paper-title">Supplementary Information: Mathematical Derivations, Legacy-Hybrid Audit &amp; Verification Suite</h1>
-<div class="author-block"><strong>Jacob James Rasmussen</strong> (CVTC STEM Division; ORCID: 0009-0009-7084-6523)</div>
+<div class="author-block"><strong>Jacob J. Rasmussen</strong> (Independent Researcher, CVTC STEM Division, Wisconsin, USA; ORCID: 0009-0009-7084-6523)</div>
 
 <h2>S1. Derivation of the Legacy ARC/SPARC Hybridization Conflict</h2>
 <p>In the pre-reconciliation v1.0 baseline, an ARC-scale major radius (<em>R</em><sub>0</sub> = 3.30 m, <em>a</em> = 1.10 m) was paired with a SPARC-scale on-axis toroidal field (<em>B</em><sub>0</sub> = 12.2 T). By Amp&egrave;re's law in axisymmetric toroidal geometry, the vacuum toroidal field varies strictly as 1/<em>R</em>. Given an inboard build &Delta;<sub>inb</sub> = 0.85 m, the inner TF leg sits at <em>R</em><sub>inb</sub> = 1.35 m:</p>
@@ -179,7 +179,7 @@ def build_highlights():
 <span class="meta-short">Research Highlights</span>
 <div class="journal-bar"><span>Fusion Engineering and Design — Research Highlights</span><span>Fusion-Arch-001</span></div>
 <h1 class="paper-title">Research Highlights</h1>
-<div class="author-block"><strong>System Architecture and Multi-Physics Design of a Compact High-Field ARC-Class Tokamak Fusion Reactor</strong><br/>Jacob James Rasmussen (ORCID: 0009-0009-7084-6523)</div>
+<div class="author-block"><strong>System Architecture and Multi-Physics Design of a Compact High-Field ARC-Class Tokamak Fusion Reactor</strong><br/>Jacob J. Rasmussen (ORCID: 0009-0009-7084-6523)</div>
 <ul>
   <li><strong>MHD Safety Factor Reconciliation:</strong> Explicitly separates cylindrical <em>q</em><sub>cyl</sub> = 3.20 from toroidal edge <em>q</em><sub>95</sub> = 4.383 via the ITER Physics Basis shaping factor at &epsilon; = 1/3, &kappa; = 1.85, &delta; = 0.33.</li>
   <li><strong>Resolution of ARC/SPARC Hybridization Conflict:</strong> Eliminates the 29.82 T inboard field violation by establishing a self-consistent ARC-class point at <em>R</em><sub>0</sub> = 3.30 m, <em>B</em><sub>0</sub> = 9.20 T, and <em>B</em><sub>peak</sub> = 23.00 T (&le; 23.0 T REBCO ceiling at <em>a</em> = 1.13 m; 22.49 T in <em>a</em> = 1.10 m sensitivity mode).</li>
@@ -195,16 +195,16 @@ def build_cover_letter():
 <span class="meta-id">Cover Letter — Fusion-Arch-001 (v3.0.0)</span>
 <span class="meta-short">Cover Letter</span>
 <div class="letter-head">
-  <strong style="font-size:12pt;color:#0B1F3A;">Jacob James Rasmussen</strong><br/>
-  STEM Division, Chippewa Valley Technical College (CVTC) | ORCID: 0009-0009-7084-6523<br/>
-  Date: December 23, 2026
+  <strong style="font-size:12pt;color:#0B1F3A;">Jacob J. Rasmussen</strong><br/>
+  Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA | ORCID: 0009-0009-7084-6523<br/>
+  Date: December 24, 2026
 </div>
 <p><strong>To the Editor-in-Chief,</strong><br/><em>Fusion Engineering and Design</em> (Elsevier)</p>
 <p>Dear Editor,</p>
 <p>Please find enclosed our revised manuscript (v3.0.0) entitled <em>"System Architecture and Multi-Physics Design of a Compact High-Field ARC-Class Tokamak Fusion Reactor"</em> (Manuscript ID: <strong>Fusion-Arch-001</strong>) for consideration in <em>Fusion Engineering and Design</em>.</p>
 <p>In this comprehensive laboratory-grade release, we resolve two critical systems-engineering inconsistencies frequently encountered in compact HTS tokamak studies: we explicitly reconcile the cylindrical safety factor (<em>q</em><sub>cyl</sub> = 3.20) with the toroidal 95%-flux edge safety factor (<em>q</em><sub>95</sub> = 4.383), and we eliminate the infeasible ARC/SPARC hybridization (<em>B</em><sub>peak</sub> = 29.82 T) in favor of a self-consistent ARC-class baseline (<em>R</em><sub>0</sub> = 3.30 m, <em>B</em><sub>0</sub> = 9.20 T, <em>a</em> = 1.13 m, <em>B</em><sub>peak</sub> = 23.00 T &le; 23.0 T, <em>I</em><sub>p</sub> = 7.80 MA, Bosch &amp; Hale + IPB98(y,2) power balance). All governing equations, Greenwald/Troyon stability bounds, divertor thermal margins, and structural Tsai-Wu reserves are verified by an automated <code>pytest</code> suite (19/19 passing) and accompanied by freshly regenerated vector figures.</p>
 <p>We confirm that this manuscript is original, has not been published elsewhere, and that all source code, verification datasets, and figure generation scripts are openly archived for full scientific reproducibility.</p>
-<p style="margin-top:18px;">Sincerely,<br/><strong>Jacob James Rasmussen</strong><br/>ORCID: 0009-0009-7084-6523</p>
+<p style="margin-top:18px;">Sincerely,<br/><strong>Jacob J. Rasmussen</strong><br/>ORCID: 0009-0009-7084-6523</p>
 """
     render_pdf(body, "Cover_Letter.pdf")
 
