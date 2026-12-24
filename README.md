@@ -83,3 +83,10 @@ If using this reactor design point or code suite, please cite:
   orcid     = {0009-0009-7084-6523}
 }
 ```
+
+---
+
+## Peer-Reviewed Engineering Reconciliation (v2.0.0)
+
+1. **Cylindrical $q_{\text{cyl}}$ vs. Toroidal $q_{95}$:** The analytic formula $I_p = \frac{5 a^2 B_0}{R_0 q_{\text{cyl}}}\frac{1+\kappa^2}{2}$ defines the cylindrical safety factor $q_{\text{cyl}} = 3.20$ (yielding $I_p = 15.46\text{ MA}$ at $B_0 = 12.2\text{ T}$), whereas the toroidal edge safety factor including shaping ($\epsilon = a/R_0 = 1/3$) is $q_{95} \approx 4.38$.
+2. **Resolution of ARC / SPARC Hybridization:** Combining ARC geometry ($R_0 = 3.3\text{ m}, a = 1.1\text{ m}$, Sorbom et al. 2015) with SPARC on-axis field ($B_0 = 12.2\text{ T}$, Creely et al. 2020) produces an inboard peak TF coil field $B_{\text{peak}} = 29.8\text{ T}$, exceeding the $\sim 23\text{ T}$ REBCO peak-field and cryogenic case stress limits. The default design point in `src/reactor_system_model.py` is updated to a self-consistent ARC-class baseline ($R_0 = 3.30\text{ m}, a = 1.10\text{ m}, B_0 = 9.20\text{ T}, B_{\text{peak}} = 22.49\text{ T} \le 23\text{ T}, q_{\text{cyl}} = 3.20, q_{95} = 4.38, I_p = 11.66\text{ MA}$), with explicit Greenwald density fraction ($n/n_G \le 0.85$) and Troyon ($\beta_N \le 2.8$) checks.
