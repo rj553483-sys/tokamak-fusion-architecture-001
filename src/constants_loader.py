@@ -8,9 +8,10 @@ repository's own solver parameters agree with the shared reference.
 Design principles
 -----------------
 * Read-only: this module never modifies solver state, outputs, or the shared file.
-* Explicit separation between implemented design-point values and literature
-  reference values (e.g. implemented ARC-class a = 1.10 m vs. published ARC
-  a = 1.13 m, Sorbom et al. 2015).
+* Explicit separation between the primary published ARC operating point (a = 1.13 m,
+  Sorbom et al. 2015 Table 1) and the explicit a = 1.10 m inboard-margin sensitivity
+  mode (TokamakSystemModel.sensitivity_a110()), matching the mirrored
+  data/shared_physical_constants.json without altering its canonical SHA-256.
 * Standard library only (json, hashlib, pathlib), so the check runs in CI
   without extra dependencies.
 
@@ -121,8 +122,7 @@ def _check(label: str, implemented: Any, shared: Any, kind: str, rel_tol: float 
         ok = len(a_list) == len(b_list) and all(
             math.isclose(float(a), float(b), rel_tol=rel_tol, abs_tol=0.0) for a, b in zip(a_list, b_list)
         )
-    elif isinstance(implemented, (int, float)) and isinstance(shared, (int, float)) \
-            and not isinstance(implemented, bool):
+    elif isinstance(implemented, (int, float)) and isinstance(shared, (int, float))             and not isinstance(implemented, bool):
         ok = math.isclose(float(implemented), float(shared), rel_tol=rel_tol, abs_tol=0.0)
     else:
         ok = implemented == shared
@@ -130,7 +130,7 @@ def _check(label: str, implemented: Any, shared: Any, kind: str, rel_tol: float 
 
 
 def design_point_literature_separation(data: Dict[str, Any]) -> Dict[str, Any]:
-    """Return the explicit implemented-vs-literature ARC geometry separation."""
+    """Return the explicit sensitivity-a110 vs published-ARC geometry separation."""
     arc = data["arc_reference_geometry"]
     impl = arc["implemented_design_point"]
     return {
@@ -138,20 +138,18 @@ def design_point_literature_separation(data: Dict[str, Any]) -> Dict[str, Any]:
         "published_arc_minor_radius_a_m": arc["published_arc_minor_radius_a_m"],
         "published_arc_source": arc["published_arc_source"],
         "note": (
-            "Implemented design point a = %.2f m is kept distinct from the published ARC "
-            "minor radius a = %.2f m; the shared file records both without altering solver outputs."
-            % (impl["a_m"], arc["published_arc_minor_radius_a_m"])
+            "Primary solver default matches published ARC a = %.2f m (Sorbom et al. 2015 Table 1); "
+            "explicit sensitivity_a110() mode preserves a = %.2f m for inboard-field margin comparison."
+            % (arc["published_arc_minor_radius_a_m"], impl["a_m"])
         ),
     }
 
-
-# REPO_SPECIFIC_CHECKS is defined below (per repository).
 
 REPOSITORY_NAME = "tokamak-fusion-architecture-001"
 
 
 def solver_parameter_checks(data: Dict[str, Any]) -> List[Dict[str, Any]]:
-    """Compare the tokamak 0D systems model defaults with the shared reference."""
+    """Compare the tokamak 0D systems model (primary ARC + sensitivity_a110) with the shared reference."""
     import inspect
 
     from . import utils as u
@@ -161,20 +159,33 @@ def solver_parameter_checks(data: Dict[str, Any]) -> List[Dict[str, Any]]:
     impl = arc["implemented_design_point"]
     rebco = data["rebco"]
     mu0_shared = data["si_constants"]["vacuum_permeability_mu0"]["value"]
-    m = TokamakSystemModel()
+    e_shared = data["si_constants"]["elementary_charge_e"]["value"]
+
+    m_arc = TokamakSystemModel()
+    m_sens = TokamakSystemModel.sensitivity_a110()
+
     mu0_default = inspect.signature(u.calculate_rebco_magnetic_energy_density).parameters["mu0"].default
-    coil = u.calculate_peak_coil_field(m.R0, m.a, m.B0, m.radial_build_inboard_m)
+    coil_arc = u.calculate_peak_coil_field(m_arc.R0, m_arc.a, m_arc.B0, m_arc.radial_build_inboard_m)
+    coil_sens = u.calculate_peak_coil_field(m_sens.R0, m_sens.a, m_sens.B0, m_sens.radial_build_inboard_m)
+
     return [
-        _check("TokamakSystemModel default R0 [m]", m.R0, impl["R0_m"], "implemented design point"),
-        _check("TokamakSystemModel default a [m]", m.a, impl["a_m"], "implemented design point"),
-        _check("TokamakSystemModel default B0 [T]", m.B0, impl["B0_T"], "implemented design point"),
-        _check("TokamakSystemModel default kappa [-]", m.kappa, impl["kappa"], "implemented design point"),
-        _check("peak coil field B_peak [T] (compared at 2 d.p.)", round(coil["B_peak_T"], 2), impl["B_peak_T"], "implemented design point"),
-        _check("REBCO peak-field limit [T]", coil["B_peak_limit_T"], rebco["peak_coil_field_limit_T"], "engineering limit"),
+        # Primary published ARC default (Sorbom et al. 2015 Table 1)
+        _check("Primary ARC default R0 [m]", m_arc.R0, impl["R0_m"], "published ARC default"),
+        _check("Primary ARC default a [m]", m_arc.a, arc["published_arc_minor_radius_a_m"], "published ARC default"),
+        _check("Primary ARC default B0 [T]", m_arc.B0, impl["B0_T"], "published ARC default"),
+        _check("Primary ARC B_peak <= REBCO 23 T limit", coil_arc["B_peak_within_limit"], True, "engineering limit"),
+        # Explicit a = 1.10 m sensitivity mode matches mirrored shared implemented_design_point
+        _check("Sensitivity a110 R0 [m]", m_sens.R0, impl["R0_m"], "sensitivity a110 mode"),
+        _check("Sensitivity a110 a [m]", m_sens.a, impl["a_m"], "sensitivity a110 mode"),
+        _check("Sensitivity a110 B0 [T]", m_sens.B0, impl["B0_T"], "sensitivity a110 mode"),
+        _check("Sensitivity a110 kappa [-]", m_sens.kappa, impl["kappa"], "sensitivity a110 mode"),
+        _check("Sensitivity a110 B_peak [T] (2 d.p.)", round(coil_sens["B_peak_T"], 2), impl["B_peak_T"], "sensitivity a110 mode"),
+        # Engineering limits & SI constants
+        _check("REBCO peak-field limit [T]", coil_arc["B_peak_limit_T"], rebco["peak_coil_field_limit_T"], "engineering limit"),
         _check("mu0 default in calculate_rebco_magnetic_energy_density [H/m]", mu0_default, mu0_shared, "SI constant"),
-        # Separation guard: implemented a must NOT be silently replaced by the literature value.
-        _check("implemented a [m] differs from published ARC a [m] (recorded separately)",
-               m.a != arc["published_arc_minor_radius_a_m"], True, "design point vs literature"),
+        _check("ELEMENTARY_CHARGE_C in src/utils.py [C]", u.ELEMENTARY_CHARGE_C, e_shared, "SI constant"),
+        # Explicit separation guard: primary ARC a=1.13 m and sensitivity a=1.10 m are never conflated
+        _check("Primary ARC a=1.13 m separated from sensitivity a=1.10 m", m_arc.a != m_sens.a, True, "design point vs sensitivity"),
     ]
 
 
@@ -221,8 +232,8 @@ def main() -> int:
         print("  [%s] %-58s implemented=%s shared=%s" % (
             "OK" if c["match"] else "DRIFT", c["parameter"], c["implemented"], c["shared"]))
     sep = report["design_point_vs_literature"]
-    print("  Design point a = %.2f m (implemented) vs published ARC a = %.2f m (literature)" % (
-        sep["implemented_design_point"]["a_m"], sep["published_arc_minor_radius_a_m"]))
+    print("  Primary published ARC a = %.2f m vs sensitivity mode a = %.2f m" % (
+        sep["published_arc_minor_radius_a_m"], sep["implemented_design_point"]["a_m"]))
     print("STATUS:", report["status"])
     return 0 if report["status"] == "PASS" else 1
 

@@ -1,5 +1,23 @@
 # Changelog
 
+## v3.0.0 — 2026-12-24 (Self-Consistent 0-D Physics Solver & Full ARC Table 1 Reconciliation)
+
+### Fixed (All Peer-Benchmark Audit Defects Resolved)
+- **Replaced Imposed Performance Outputs with Self-Consistent 0-D Power Balance (`src/utils.py`, `src/reactor_system_model.py`):**
+  - Implemented exact **Bosch & Hale (1992)** Table IV D(t,n)alpha reactivity (`10.1088/0029-5515/32/4/I07`) and 64-point Gauss–Legendre radial profile integration for $P_{\mathrm{fus}}$, $P_\alpha$, $P_n$, thermal stored energy $W_{\mathrm{th}}$, thermal toroidal beta $\beta_{T,\mathrm{th}}$, and Bremsstrahlung radiation $P_{\mathrm{brem}}$.
+  - Implemented **IPB98(y,2)** thermal confinement scaling (`10.1088/0029-5515/39/12/302`) using strict areal elongation $\kappa_a = V/(2\pi^2 R_0 a^2)$ to solve $P_{\mathrm{loss}} = W_{\mathrm{th}}/\tau_E(P_{\mathrm{loss}})$ analytically for $\tau_E$, $P_{\mathrm{aux}}$, and $Q = P_{\mathrm{fus}}/P_{\mathrm{aux}}$ (no imposed `Q_target` or `P_fus = P_aux * Q`).
+- **Reconciled Primary Operating Point with Published ARC (Sorbom et al. 2015 Table 1; Kuang et al. 2018):**
+  - Default `TokamakSystemModel()` now uses $R_0 = 3.30\text{ m}$, $a = 1.13\text{ m}$, $B_0 = 9.20\text{ T}$, $I_p = 7.80\text{ MA}$, $\kappa = 1.84$, $\delta = 0.375$, $V = 141.0\text{ m}^3$, $B_{\mathrm{peak}} = 23.00\text{ T}$, $\langle n_e \rangle = 1.30 \times 10^{20}\text{ m}^{-3}$, $\langle T \rangle = 14.0\text{ keV}$, $H_{98} = 1.80$, yielding $P_{\mathrm{fus}} = 527.27\text{ MW}$ (+0.4% vs. 525 MW), $f_G = 0.6686$ (-0.2% vs. 0.67), $\beta_N = 2.5982$ (+0.3% vs. 2.59), $q_{95} = 7.108$ (-1.3% vs. 7.2), $\tau_E = 0.763\text{ s}$, $P_{\mathrm{aux}} = 83.34\text{ MW}$, and $Q = 6.327$.
+  - Retained explicit `TokamakSystemModel.sensitivity_a110()` for the `a = 1.10 m` inboard-margin sensitivity study without conflating the two geometries.
+- **Corrected Blanket Label & Uncomputed TBR:**
+  - Replaced all `DCLL` labels with **FLiBe molten-salt immersion blanket** (matching Sorbom et al. 2015).
+  - Replaced hard-coded `TBR = 1.18` with `TBR_assumed_target = 1.10`, `TBR_is_computed = False`, and an explicit note stating that tritium breeding requires 3-D Monte Carlo transport verification (e.g., OpenMC).
+- **Eliminated Stale Legacy CSV Drift & Hard-Coded Structural/Plant Constants:**
+  - Regenerated `data/reactor_design_point.csv` and `data/system_verification.json` directly from `write_verification_artifacts()` and added a pytest drift-guard asserting exact agreement.
+  - Coupled Tsai-Wu structural failure index directly to computed TF coil hoop stress and coupled recirculating power to computed $P_{\mathrm{aux}}$ via $\eta_{\mathrm{RF}} = 0.50$ + $P_{\mathrm{BOP}} = 25\text{ MW}$.
+- **Preserved Shared Constants Mirror:** Kept `data/shared_physical_constants.json` (schema `v2.1.0`) byte-identical to canonical SHA-256 `2e3ad1a09da9…`, updating `src/constants_loader.py` to validate both primary published ARC (`a = 1.13 m`) and `sensitivity_a110()` (`a = 1.10 m`).
+- **Updated Figures & Tests:** Regenerated deterministic vector SVGs (`figures/figure{1..4}_vector.svg`, verified byte-identical across consecutive runs) and expanded test suite from 15 to 19 passing tests.
+
 ## Peer-Reviewed Benchmark Dataset - 2026-12-24
 
 ### Added

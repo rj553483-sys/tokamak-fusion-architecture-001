@@ -1,16 +1,36 @@
 Parameter,Value,Unit,Domain
 Major Radius R0,3.3,m,Core Magnetics
-Minor Radius a,1.1,m,Core Magnetics
-Toroidal Field B0,12.2,T,Core Magnetics
-Plasma Current Ip,15.4557,MA,Core Magnetics
-Elongation kappa,1.85,-,Core Magnetics
-Safety Factor q95,3.2,-,Core Magnetics
-REBCO Magnetic Energy Density,59.22,MJ/m^3,HTS Magnets
-Peak Divertor Heat Flux,7.92,MW/m^2,PFC Hydrodynamics
-CPS Dryout Heat Flux Limit,22.5,MW/m^2,PFC Hydrodynamics
-Fusion Power Output,550.0,MW,Power Balance
-Fusion Gain Q,11.0,-,Power Balance
-Net Electric Power,222.12,MW,Power Balance
-Tritium Breeding Ratio (TBR),1.18,-,DCLL Blanket
-Hartmann Number Ha,10000.0,-,Blanket MHD
-Tsai-Wu Failure Index FI,0.42105,-,Structural Yield
+Minor Radius a,1.13,m,Core Magnetics
+Toroidal Field B0,9.2,T,Core Magnetics
+Peak Inboard TF Field B_peak,23.0,T,HTS Magnets
+Plasma Current Ip,7.8,MA,Core Magnetics
+Elongation kappa,1.84,-,Core Magnetics
+Areal Elongation kappa_a,1.6952,-,Core Magnetics
+Triangularity delta,0.375,-,Core Magnetics
+Cylindrical Safety Factor q_cyl,5.0039,-,Core Magnetics
+Toroidal Safety Factor q95,7.108,-,Core Magnetics
+Plasma Volume V,141.0,m^3,Core Magnetics
+REBCO Magnetic Energy Density,33.68,MJ/m^3,HTS Magnets
+TF Coil Hoop Stress Proxy,617.42,MPa,HTS Magnets
+Volume-Avg Electron Density n_e,1.3,1e20 m^-3,Plasma Physics
+Volume-Avg Temperature T_avg,14.0,keV,Plasma Physics
+Thermal Stored Energy W_th,138.85,MJ,Plasma Physics
+Thermal Toroidal Beta beta_T,1.9494,%,MHD Stability
+Greenwald Fraction f_G,0.6686,-,MHD Stability
+Troyon Normalized Beta beta_N,2.5982,%.m.T/MA,MHD Stability
+"IPB98(y,2) Confinement Time tau_E",0.7626,s,Confinement
+"IPB98(y,2) H-Factor H98",1.8,-,Confinement
+Fusion Power Output P_fus (Bosch-Hale),527.27,MW,Power Balance
+Alpha Heating Power P_alpha,105.57,MW,Power Balance
+Bremsstrahlung Radiated Power P_brem,6.82,MW,Power Balance
+Conducted Loss Power P_loss,182.08,MW,Power Balance
+Required Auxiliary Power P_aux,83.34,MW,Power Balance
+Computed Fusion Gain Q,6.327,-,Power Balance
+Peak Divertor Heat Flux,9.01,MW/m^2,PFC Exhaust
+CPS Dryout Heat Flux Limit,22.5,MW/m^2,PFC Exhaust
+Total Thermal Power P_th,673.86,MW,Plant Balance
+Gross Electric Power P_gross,269.54,MW,Plant Balance
+Recirculating Electric Power P_recirc,191.67,MW,Plant Balance
+Net Electric Power P_net,77.87,MW,Plant Balance
+Assumed Neutronics Target TBR (Uncomputed),1.1,-,FLiBe Blanket
+Tsai-Wu Failure Index FI,0.58236,-,Structural Yield

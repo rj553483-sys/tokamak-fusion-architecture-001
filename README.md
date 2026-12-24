@@ -1,8 +1,8 @@
 # Tokamak Fusion Architecture 001 (`Fusion-Arch-001`)
 
-![Version](https://img.shields.io/badge/version-2.0.0-0F4C81)
-![Tests](https://img.shields.io/badge/pytest-15%2F15%20passing-16A34A)
-![Status](https://img.shields.io/badge/verification-Literature--Reconciled-0072B2)
+![Version](https://img.shields.io/badge/version-3.0.0-0F4C81)
+![Tests](https://img.shields.io/badge/pytest-19%2F19%20passing-16A34A)
+![Status](https://img.shields.io/badge/verification-Self--Consistent%200D%20ARC-0072B2)
 ![License](https://img.shields.io/badge/license-MIT-4B5563)
 [![CI](https://github.com/rj553483-sys/tokamak-fusion-architecture-001/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/tokamak-fusion-architecture-001/actions/workflows/python-test.yml)
 
@@ -11,42 +11,53 @@
 > **Target Journal:** *Fusion Engineering and Design* (Elsevier)
 
 > [!NOTE]
-> **Scope & Status:** Tier 2 — 0D Systems Screening Model (ARC-class tokamak design point). **Validity boundary:** 0D systems-code screening (scaling laws, peak-field, Greenwald/Troyon margins, power balance). It is **not** a 3D equilibrium/transport or engineering FEM analysis and makes no claim of experimental validation.
+> **Scope & Status:** Tier 2 — Self-Consistent 0-D Tokamak Systems Code (ARC-class design point). **Validity boundary:** 0-D profile-averaged Bosch & Hale (1992) D–T reactivity, IPB98(y,2) thermal confinement closure, $1/R$ magnetics, Greenwald/Troyon MHD limits, and plant power balance. It is **not** a 2-D/3-D Grad–Shafranov equilibrium, gyrokinetic transport, 3-D Monte Carlo neutronics (OpenMC), or structural FEM analysis.
 > **Licensing:** source code, tests and build scripts are released under the **MIT License** (`LICENSE`); manuscript prose, tables and figures are licensed under **CC BY 4.0** unless stated otherwise.
-> **Shared constants:** solver parameters are checked against `data/shared_physical_constants.json` (schema v2.1.0) by `src/constants_loader.py` and `tests/test_shared_constants.py`; the implemented ARC-class design point `a = 1.10 m` is recorded separately from the published ARC minor radius `a = 1.13 m` (Sorbom et al. 2015).
+> **Shared constants:** solver parameters are checked against `data/shared_physical_constants.json` (schema v2.1.0, canonical SHA-256 `2e3ad1a09da9…`) by `src/constants_loader.py` and `tests/test_shared_constants.py`. The primary default matches published ARC (`a = 1.13 m`, Sorbom et al. 2015 Table 1), while `TokamakSystemModel.sensitivity_a110()` preserves the `a = 1.10 m` inboard-field margin sensitivity study without conflating the two geometries.
+
 ---
 
-## Executive Summary & v2.0.0 Physics Reconciliations
+## Executive Summary & v3.0.0 First-Principles Physics Reconciliations
 
-This repository provides the complete, self-consistent multi-physics systems model, automated `pytest` verification suite, publication-grade vector figures, and journal-submission PDFs for **Fusion-Arch-001**. Version **2.0.0** resolves two foundational physics inconsistencies:
+Version **3.0.0** expels all imposed performance outputs (`P_fus = 550 MW`, `Q = 11`, `TBR = 1.18`), hard-coded structural stresses, stale legacy CSV rows, and blanket mislabeling, replacing them with a **self-consistent 0-D plasma physics solver**:
 
-1. **Cylindrical $q_{\mathrm{cyl}}$ vs. Toroidal $q_{95}$ Reconciliation:** Explicitly separates cylindrical $q_{\mathrm{cyl}} = 3.20$ from the toroidal 95%-flux edge safety factor $q_{95} = 4.383$ via the ITER Physics Basis / Uckan (1990) shaping factor at $\varepsilon = 1/3$, $\kappa = 1.85$, $\delta = 0.33$.
-2. **Resolution of the ARC/SPARC 29.8 T Hybridization Conflict:** Replaces the infeasible legacy hybrid ($R_0 = 3.30\text{ m}, B_0 = 12.2\text{ T} \Rightarrow B_{\mathrm{peak}} = 29.82\text{ T} > 23\text{ T}$) with a self-consistent ARC-class baseline ($R_0 = 3.30\text{ m}, a = 1.10\text{ m}, B_0 = 9.20\text{ T}, B_{\mathrm{peak}} = 22.49\text{ T} \le 23.0\text{ T}, I_p = 11.66\text{ MA}$) satisfying Greenwald ($f_G = 0.587 \le 0.85$) and Troyon ($\beta_N = 2.084 \le 2.80$) MHD operational limits.
+1. **Self-Consistent Bosch & Hale (1992) + IPB98(y,2) Power Balance:** Computes Maxwellian-averaged $\langle \sigma v \rangle_{\mathrm{DT}}(T)$ via the Bosch & Hale (1992) Table IV parameterization (`10.1088/0029-5515/32/4/I07`), integrates profile-averaged fusion power $P_{\mathrm{fus}}$, thermal stored energy $W_{\mathrm{th}}$, thermal toroidal beta $\beta_{T,\mathrm{th}}$, and Bremsstrahlung radiation $P_{\mathrm{brem}}$ over parabolic profiles ($n(\rho), T(\rho)$) via 64-point Gauss–Legendre quadrature, and solves $P_{\mathrm{loss}} = W_{\mathrm{th}}/\tau_E(P_{\mathrm{loss}})$ via IPB98(y,2) (`10.1088/0029-5515/39/12/302`) using strict areal elongation $\kappa_a = V/(2\pi^2 R_0 a^2)$ to compute $P_{\mathrm{aux}}$ and $Q = P_{\mathrm{fus}}/P_{\mathrm{aux}}$.
+2. **Published ARC (Sorbom et al. 2015, Table 1) Operating Point:** Reconciles the primary default to $R_0 = 3.30\text{ m}$, $a = 1.13\text{ m}$, $B_0 = 9.20\text{ T}$, $I_p = 7.80\text{ MA}$, $\kappa = 1.84$, $\delta = 0.375$ (Kuang et al. 2018), $V = 141.0\text{ m}^3$, $B_{\mathrm{peak}} = 23.00\text{ T}$, $\langle n_e \rangle = 1.30 \times 10^{20}\text{ m}^{-3}$, $\langle T \rangle = 14.0\text{ keV}$, $H_{98} = 1.80$ — reproducing $P_{\mathrm{fus}} = 527.27\text{ MW}$ (+0.4% vs. 525 MW), $f_G = 0.669$ (-0.2% vs. 0.67), $\beta_N = 2.598$ (+0.3% vs. 2.59), and $q_{95} = 7.11$ (-1.3% vs. 7.2). Retains an explicit `a = 1.10 m` sensitivity mode via `TokamakSystemModel.sensitivity_a110()`.
+3. **FLiBe Blanket & Honest Uncomputed TBR:** Corrects the blanket label from `DCLL` to **FLiBe molten-salt immersion blanket** (matching Sorbom et al. 2015) and flags `TBR_assumed_target = 1.10` with `TBR_is_computed = False`, noting that tritium breeding requires 3-D Monte Carlo transport verification (e.g., OpenMC).
+4. **Zero-Drift Data Artifacts:** Regenerates `data/reactor_design_point.csv` and `data/system_verification.json` directly from the solver and enforces exact agreement in `tests/test_tokamak.py`.
 
 ---
 
 ## Governing Equations
 
-$$I_p = \frac{5 a^2 B_0}{R_0 q_{\mathrm{cyl}}}\left(\frac{1 + \kappa^2}{2}\right), \qquad q_{95} = q_{\mathrm{cyl}} \frac{1.17 - 0.65\varepsilon}{(1-\varepsilon^2)^2}\frac{1 + \kappa^2(1 + 2\delta^2 - 1.2\delta^3)}{1+\kappa^2}$$
+$$P_{\mathrm{fus}} = E_{\mathrm{fus}} V \int_0^1 \frac{1}{4}\left(f_{\mathrm{DT}} n_e(\rho)\right)^2 \langle \sigma v \rangle_{\mathrm{BH}}\!\left(T(\rho)\right) 2\rho\,d\rho, \qquad \beta_{T,\mathrm{th}} = \frac{2\mu_0 \langle p_{\mathrm{th}} \rangle}{B_0^2}$$
 
-$$B_{\mathrm{peak}} = B_0 \frac{R_0}{R_0 - a - \Delta_{\mathrm{inb}}}, \qquad f_G = \frac{n_{e,20}}{I_p / (\pi a^2)} \le 0.85, \qquad \beta_N = \frac{\beta_T(\%)\, a B_0}{I_p} \le 2.80$$
+$$\tau_{E,98y2} = 0.0562\, H_{98}\, I_p^{0.93} B_0^{0.15} P_{\mathrm{loss}}^{-0.69} n_{e,19}^{0.41} M^{0.19} R_0^{1.97} \varepsilon^{0.58} \kappa_a^{0.78}, \qquad P_{\mathrm{loss}} = \left(\frac{W_{\mathrm{th}}}{\tau_{E,0}}\right)^{1/0.31}$$
+
+$$P_{\mathrm{aux}} = P_{\mathrm{loss}} + P_{\mathrm{brem}} - P_\alpha, \qquad Q = \frac{P_{\mathrm{fus}}}{P_{\mathrm{aux}}}, \qquad P_{\mathrm{recirc}} = \frac{P_{\mathrm{aux}}}{\eta_{\mathrm{RF}}} + P_{\mathrm{BOP}}$$
+
+$$I_p = \frac{5 a^2 B_0}{R_0 q_{\mathrm{cyl}}}\left(\frac{1 + \kappa^2}{2}\right), \qquad q_{95} = q_{\mathrm{cyl}} \frac{1.17 - 0.65\varepsilon}{(1-\varepsilon^2)^2}\frac{1 + \kappa^2(1 + 2\delta^2 - 1.2\delta^3)}{1+\kappa^2}$$
 
 ---
 
-## Verified Design Point Benchmark (`data/system_verification.json`)
+## Verified v3.0.0 Design Point (`data/system_verification.json` & `data/reactor_design_point.csv`)
 
-| Parameter | Symbol | Verified v2.0.0 Value | Limit / Reference | Status |
+| Parameter | Symbol | v3.0.0 Computed Value | Published ARC (Sorbom 2015 Table 1) | Status |
 | :--- | :---: | :---: | :---: | :---: |
-| Major / Minor Radius | $R_0 / a$ | `3.30 m` / `1.10 m` | $\varepsilon = 1/3$ (Sorbom et al. 2015) | PASS |
-| On-Axis / Peak Inboard Field | $B_0 / B_{\mathrm{peak}}$ | `9.20 T` / `22.489 T` | $\le 23.0\text{ T}$ REBCO limit | PASS |
-| TF Cryogenic Case Hoop Stress | $\sigma_{\mathrm{hoop}}$ | `603.69 MPa` | $\le 800.0\text{ MPa}$ (Inconel 718) | PASS |
-| MHD Safety Factor | $q_{\mathrm{cyl}} / q_{95}$ | `3.20` / `4.383` | $q_{95} \ge 3.0$ (Uckan 1990) | PASS |
-| Plasma Current | $I_p$ | `11.6551 MA` | Reconciled Eq. (1) | PASS |
-| Greenwald Density Fraction | $f_G$ | `0.5871` | $\le 0.85$ (Greenwald 2002) | PASS |
-| Troyon Normalized Beta | $\beta_N$ | `2.0839` | $\le 2.80$ (Troyon et al. 1984) | PASS |
-| Peak Divertor Heat Flux | $q_{\mathrm{div,peak}}$ | `7.92 MW/m²` | $\le 22.50\text{ MW/m}^2$ ($f_{\mathrm{rad}}=75\%$) | PASS |
-| Vacuum Vessel Tsai-Wu Index | $\mathrm{FI} / \mathrm{FOS}$ | `0.42105` / `1.54` | $\mathrm{FI} \le 1.00$ | PASS |
-| Fusion / Net Electric Power | $P_{\mathrm{fus}} / P_{\mathrm{net}}$ | `550.0 MW` / `222.12 MW` | $Q = 11.0$, $\mathrm{TBR} = 1.18$ | PASS |
+| Major / Minor Radius | $R_0 / a$ | `3.30 m` / `1.13 m` | `3.3 m` / `1.13 m` | MATCH |
+| On-Axis / Peak Inboard Field | $B_0 / B_{\mathrm{peak}}$ | `9.20 T` / `23.000 T` | `9.2 T` / `23 T` ($\le 23\text{ T}$) | PASS |
+| TF Cryogenic Case Hoop Stress | $\sigma_{\mathrm{hoop}}$ | `617.42 MPa` | $\le 800.0\text{ MPa}$ (Inconel 718) | PASS |
+| Plasma Current / Safety Factor | $I_p / q_{95}$ | `7.800 MA` / `7.108` | `7.8 MA` / `7.2` ($q_{\mathrm{cyl}} = 5.004$) | PASS |
+| Greenwald Density Fraction | $f_G$ | `0.6686` | `0.67` ($\le 0.85$, Greenwald 2002) | PASS |
+| Thermal Beta / Troyon $\beta_N$ | $\beta_T / \beta_N$ | `1.949%` / `2.598` | `1.9%` / `2.59` ($\le 2.80$, Troyon 1984) | PASS |
+| Fusion Power (Bosch–Hale 1992) | $P_{\mathrm{fus}}$ | `527.27 MW` | `525 MW` (+0.4%) | PASS |
+| Confinement Time / Aux / Gain | $\tau_E / P_{\mathrm{aux}} / Q$ | `0.763 s` / `83.34 MW` / `6.327` | `0.64 s` / `38.6 MW` / `13.6`* | COMPUTED |
+| Peak Divertor Heat Flux | $q_{\mathrm{div,peak}}$ | `9.01 MW/m²` | $\le 22.50\text{ MW/m}^2$ ($f_{\mathrm{rad,div}}=75\%$) | PASS |
+| Coupled Tsai-Wu Structural Index | $\mathrm{FI} / \mathrm{FOS}$ | `0.58236` / `1.31` | $\mathrm{FI} \le 1.00$ | PASS |
+| Net Electric Power ($\eta_{\mathrm{th}}=0.40$) | $P_{\mathrm{net}}$ | `77.87 MW` | `190 MW` (at $P_{\mathrm{aux}}=38.6\text{ MW}$) | COMPUTED |
+| Blanket / Assumed Target TBR | FLiBe / $\mathrm{TBR}$ | `FLiBe` / `1.10` (**uncomputed**) | `FLiBe` / $\ge 1.1$ (requires OpenMC) | LABELED |
+
+*Honest 0-D vs. 1-D transport note:* Using strict IPB98(y,2) areal elongation $\kappa_a = V/(2\pi^2 R_0 a^2) = 1.695$ at $H_{98} = 1.80$ yields $P_{\mathrm{loss}} = 182.1\text{ MW}$, $P_{\mathrm{aux}} = 83.3\text{ MW}$, and $Q = 6.33$ (rather than Sorbom et al.'s $Q_p \approx 13.6$ at $P_{\mathrm{aux}} = 38.6\text{ MW}$, which reflects 1-D transport profiles and higher effective shaping). The solver reports the exact 0-D IPB98(y,2) closure without tuning $H_{98}$ or $\kappa_a$.
 
 ---
 
@@ -56,7 +67,7 @@ $$B_{\mathrm{peak}} = B_0 \frac{R_0}{R_0 - a - \Delta_{\mathrm{inb}}}, \qquad f_
 | :---: | :---: |
 | ![Figure 1](figures/figure1_vector.svg) | ![Figure 2](figures/figure2_vector.svg) |
 
-| Figure 3: Greenwald–Troyon & Divertor Margin | Figure 4: Power Flow & Margin Audit |
+| Figure 3: Greenwald–Troyon & Divertor Margin | Figure 4: Self-Consistent Power Flow & Margin Audit |
 | :---: | :---: |
 | ![Figure 3](figures/figure3_vector.svg) | ![Figure 4](figures/figure4_vector.svg) |
 
@@ -67,28 +78,16 @@ $$B_{\mathrm{peak}} = B_0 \frac{R_0}{R_0 - a - \Delta_{\mathrm{inb}}}, \qquad f_
 ```bash
 pip install -r requirements.txt
 pip install -e . --no-deps           # editable install of the src/ package (pyproject.toml)
-python -m src.constants_loader        # shared-constants schema + solver-parameter consistency report
-python -m pytest -v                             # 15/15 physics, margin & peer-benchmark tests
-python src/reactor_system_model.py    # Print verified design point JSON
-python scripts/generate_figures.py    # Regenerate 300-DPI PNG + vector SVG figures
+python -m src.constants_loader        # shared-constants schema (v2.1.0) + solver consistency report
+python -m pytest -v                   # 19/19 physics, Bosch-Hale, IPB98(y,2), CSV-drift & peer tests
+python src/reactor_system_model.py    # Print verified v3.0.0 self-consistent design point JSON
+python scripts/generate_figures.py    # Regenerate deterministic vector SVG + 300-DPI PNG figures
 python scripts/build_docs.py          # Rebuild journal-grade PDF deliverables
 ```
 
 ## Artifact Inventory
 
-- **Solvers & Tests:** `src/reactor_system_model.py`, `src/utils.py`, `tests/test_tokamak.py`
-- **Data:** `data/system_verification.json`, `data/reactor_design_point.csv`
-- **Shared Physical Constants (schema v2.1.0):** `data/shared_physical_constants.json` — canonical, versioned SI constants, unit conversions, Martelli et al. (2019) Pb-17Li properties, REBCO 23 T peak-field limit, and the ARC-class reference geometry, mirrored byte-identically across `fusion-cross-domain-simulation-suite`, `paper-I`–`paper-IV`, and `tokamak-fusion-architecture-001` (Pass 4, 2026-12-24).
-- **Figures:** `figures/figure{1..4}_vector.svg` (300-DPI PNGs `figures/figure{1..4}_300dpi.png` via `scripts/generate_figures.py`)
-- **Manuscript Deliverables:** `docs/Main_Manuscript.pdf`, `docs/Supplementary_Information.pdf`, `docs/Highlights.pdf`, `docs/Cover_Letter.pdf` (generated locally via `scripts/build_docs.py`; not tracked in git)
-
-> **Binary artifacts:** The repository tracks the vector SVG figures. The 300-DPI PNG figures and the `docs/*.pdf` manuscript deliverables are generated locally with the commands above (`scripts/build_docs.py` embeds the committed SVG figures) and are included in the accompanying release archive.
-- **References (DOIs):** Sorbom et al. (2015) `10.1016/j.fusengdes.2015.07.008`; Creely et al. (2020) `10.1017/S0022377820001257`; Greenwald (2002) `10.1088/0741-3335/44/8/201`; Troyon et al. (1984) `10.1088/0741-3335/26/1A/319`.
-- `pyproject.toml` — packaging metadata (setuptools, Python >= 3.10, CI baseline 3.12) enabling `pip install -e .`
-- `src/constants_loader.py`, `tests/test_shared_constants.py` — shared-constants schema and solver-parameter consistency checks
-- `.gitignore` — ignores caches, virtual environments, and locally generated `docs/*.pdf` and `figures/*_300dpi.png`
-
-## Artifact Policy & Licensing
-- **Generated binaries:** compiled `docs/*.pdf` deliverables and 300-DPI `figures/*_300dpi.png` figures are intentionally not tracked in git (see `.gitignore`). They are generated locally and deterministically from source with `python scripts/build_docs.py` and `python scripts/generate_figures.py`, and are distributed through the release archives.
-- **Licensing:** MIT for code (`LICENSE`); CC BY 4.0 for manuscript prose, tables and figures.
-- **Citation:** see `CITATION.cff` (ORCID `0009-0009-7084-6523`). No Zenodo DOI has been minted yet.
+- **Solvers & Tests:** `src/reactor_system_model.py`, `src/utils.py`, `src/constants_loader.py`, `tests/test_tokamak.py`, `tests/test_shared_constants.py`, `tests/test_peer_benchmarks.py`
+- **Data:** `data/system_verification.json`, `data/reactor_design_point.csv` (auto-generated from solver, zero drift), `data/peer_benchmarks.json`, `data/shared_physical_constants.json` (schema v2.1.0, byte-identical cross-repo mirror)
+- **Figures:** `figures/figure{1..4}_vector.svg` (deterministic SVG output; 300-DPI PNGs generated locally)
+- **References (DOIs):** Bosch & Hale (1992) `10.1088/0029-5515/32/4/I07`; ITER Physics Expert Group (1999) `10.1088/0029-5515/39/12/302`; Sorbom et al. (2015) `10.1016/j.fusengdes.2015.07.008`; Kuang et al. (2018) `10.1016/j.fusengdes.2018.09.007`; Creely et al. (2020) `10.1017/S0022377820001257`; Rodriguez-Fernandez et al. (2022) `10.1088/1741-4326/ac1654`; Greenwald (2002) `10.1088/0741-3335/44/8/201`; Troyon et al. (1984) `10.1088/0741-3335/26/1A/319`.

@@ -1,31 +1,56 @@
 {
   "schema": "peer_benchmarks",
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "repository": "rj553483-sys/tokamak-fusion-architecture-001",
   "created": "2026-12-24",
-  "purpose": "Verified published design-point reference tables for ARC, SPARC and the ITER baseline, kept strictly separate from the implemented ARC-class model (a = 1.10 m). Values were transcribed from the published full texts (tables/abstracts as cited per value). Nothing here is an output of, or an input to, src/reactor_system_model.py.",
+  "purpose": "Verified published design-point reference tables for ARC, SPARC, ITER, Bosch & Hale (1992) D-T reactivity, and IPB98(y,2) confinement scaling. Values were transcribed from published full texts (tables/abstracts as cited).",
   "verification_note": "Bibliographic metadata checked against Crossref/OpenAlex; numerical values checked against the published PDF full text (arXiv:1409.3540v2 for ARC; White Rose published version for Creely et al. 2020; IOP published version for Rodriguez-Fernandez et al. 2022; arXiv:1809.10555 for Kuang et al. 2018).",
   "implemented_model_reference": {
-    "description": "Implemented ARC-class design point of this repository (NOT a published reference). Listed only so the separation is explicit.",
+    "description": "v3.0.0 self-consistent 0-D solver outputs (Bosch & Hale 1992 + IPB98(y,2)): primary published ARC geometry (a = 1.13 m) and explicit a = 1.10 m inboard-margin sensitivity mode.",
     "source_files": [
       "src/reactor_system_model.py",
-      "data/system_verification.json"
+      "data/system_verification.json",
+      "data/reactor_design_point.csv"
     ],
-    "R0_m": 3.3,
-    "a_m": 1.1,
-    "B0_T": 9.2,
-    "kappa": 1.85,
-    "delta": 0.33,
-    "q_cyl": 3.2,
-    "q95_toroidal": 4.383,
-    "Ip_MA": 11.6551,
-    "radial_build_inboard_m": 0.85,
-    "n_e20": 1.8,
-    "beta_t_pct": 2.4,
-    "P_fusion_MW": 550,
-    "Q_gain_imposed": 11,
-    "P_elec_net_MW": 222.12,
-    "TBR_imposed": 1.18
+    "primary_arc_a113": {
+      "R0_m": 3.3,
+      "a_m": 1.13,
+      "B0_T": 9.2,
+      "kappa": 1.84,
+      "kappa_a": 1.6952,
+      "delta": 0.375,
+      "q_cyl": 5.0039,
+      "q95_toroidal": 7.108,
+      "Ip_MA": 7.8,
+      "plasma_volume_m3": 141,
+      "radial_build_inboard_m": 0.85,
+      "n_e20_avg": 1.3,
+      "T_avg_keV": 14,
+      "H98_y2": 1.8,
+      "P_fusion_MW_computed": 527.27,
+      "P_aux_MW_computed": 83.34,
+      "Q_gain_computed": 6.327,
+      "P_elec_net_MW_computed": 77.87,
+      "blanket_type": "FLiBe molten-salt immersion blanket",
+      "TBR_assumed_target_uncomputed": 1.1
+    },
+    "sensitivity_a110": {
+      "R0_m": 3.3,
+      "a_m": 1.1,
+      "B0_T": 9.2,
+      "kappa": 1.85,
+      "delta": 0.33,
+      "q_cyl": 3.2,
+      "q95_toroidal": 4.383,
+      "Ip_MA": 11.6551,
+      "plasma_volume_m3": 145.81,
+      "radial_build_inboard_m": 0.85,
+      "n_e20_avg": 1.8,
+      "T_avg_keV": 10,
+      "H98_y2": 1,
+      "P_fusion_MW_computed": 615.07,
+      "Q_gain_computed": 5.983
+    }
   },
   "references": {
     "ARC_Sorbom_2015": {
@@ -167,6 +192,21 @@
         "Q": 10
       },
       "value_sources": "R0, a, B0, Ip, kappa_sep, delta_sep, P_aux, flattop, flux swing, P_fusion, Q: Creely et al. 2020 Table 1 ITER column. P_fusion 500 MW, Q = 10, 15 MA, 5.3 T independently confirmed in Bigot 2019."
+    },
+    "Bosch_Hale_1992_DT": {
+      "citation": "Bosch, H.-S. & Hale, G.M. (1992) Improved formulas for fusion cross-sections and thermal reactivities. Nuclear Fusion 32(4), 611-631.",
+      "doi": "10.1088/0029-5515/32/4/I07",
+      "table_vii_dt_reactivity_m3_s": {
+        "5_keV": 1.366e-23,
+        "10_keV": 1.136e-22,
+        "20_keV": 4.33e-22,
+        "50_keV": 8.649e-22
+      }
+    },
+    "IPB98_y2_1999": {
+      "citation": "ITER Physics Expert Group on Confinement and Transport (1999) Chapter 2: Plasma confinement and transport. Nuclear Fusion 39(12), 2175-2249.",
+      "doi": "10.1088/0029-5515/39/12/302",
+      "note": "Eq. (20) IPB98(y,2) thermal H-mode energy confinement scaling using areal elongation kappa_a = V / (2*pi^2*R0*a^2)."
     }
   },
   "operational_limits_used_by_repo": {

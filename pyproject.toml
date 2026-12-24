@@ -1,11 +1,11 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "tokamak-fusion-architecture-001"
-version = "2.1.0"
-description = "Reproducible solver, verification tests, and publication artifacts for tokamak-fusion-architecture-001 (Jacob James Rasmussen, ORCID 0009-0009-7084-6523)"
+version = "3.0.0"
+description = "Reproducible self-consistent 0-D tokamak systems solver, verification tests, and publication artifacts for tokamak-fusion-architecture-001 (Jacob James Rasmussen, ORCID 0009-0009-7084-6523)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
