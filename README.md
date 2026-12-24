@@ -71,6 +71,8 @@ python scripts/build_docs.py          # Rebuild journal-grade PDF deliverables
 
 - **Solvers & Tests:** `src/reactor_system_model.py`, `src/utils.py`, `tests/test_tokamak.py`
 - **Data:** `data/system_verification.json`, `data/reactor_design_point.csv`
-- **Figures:** `figures/figure{1..4}_vector.svg` and `figures/figure{1..4}_300dpi.png`
-- **Manuscript Deliverables:** `docs/Main_Manuscript.pdf`, `docs/Supplementary_Information.pdf`, `docs/Highlights.pdf`, `docs/Cover_Letter.pdf`
+- **Figures:** `figures/figure{1..4}_vector.svg` (300-DPI PNGs `figures/figure{1..4}_300dpi.png` via `scripts/generate_figures.py`)
+- **Manuscript Deliverables:** `docs/Main_Manuscript.pdf`, `docs/Supplementary_Information.pdf`, `docs/Highlights.pdf`, `docs/Cover_Letter.pdf` (generated locally via `scripts/build_docs.py`; not tracked in git)
+
+> **Binary artifacts:** The repository tracks the vector SVG figures. The 300-DPI PNG figures and the `docs/*.pdf` manuscript deliverables are generated locally with the commands above (`scripts/build_docs.py` embeds the committed SVG figures) and are included in the accompanying release archive.
 - **References (DOIs):** Sorbom et al. (2015) `10.1016/j.fusengdes.2015.07.008`; Creely et al. (2020) `10.1017/S0022377820001257`; Greenwald (2002) `10.1088/0741-3335/44/8/201`; Troyon et al. (1984) `10.1088/0741-3335/26/1A/319`.
