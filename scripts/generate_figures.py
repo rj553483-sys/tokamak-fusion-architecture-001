@@ -10,6 +10,10 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+# Deterministic SVG output: stable element IDs across runs (matplotlib >= 3.x)
+matplotlib.rcParams['svg.hashsalt'] = 'tokamak-fusion-architecture-001'
+SVG_METADATA = {'Date': None, 'Creator': None}
 import matplotlib.patches as mpatches
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -57,7 +61,7 @@ def save_fig(fig, stem):
     png_path = os.path.join(FIG_DIR, f"{stem}_300dpi.png")
     svg_path = os.path.join(FIG_DIR, f"{stem}_vector.svg")
     fig.savefig(png_path, dpi=300, bbox_inches="tight", facecolor="white")
-    fig.savefig(svg_path, bbox_inches="tight", facecolor="white")
+    fig.savefig(svg_path, bbox_inches="tight", facecolor="white", metadata=SVG_METADATA)
     plt.close(fig)
     print(f"Saved {stem} (.png & .svg)")
 
