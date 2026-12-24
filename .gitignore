@@ -33,3 +33,5 @@ figures/*_300dpi.png
 .vscode/
 .idea/
 .DS_Store
+
+!docs/Main_Manuscript.pdf
