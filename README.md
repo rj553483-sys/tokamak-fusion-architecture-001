@@ -1,7 +1,7 @@
 # Tokamak Fusion Architecture 001 (`Fusion-Arch-001`)
 
 ![Version](https://img.shields.io/badge/version-2.0.0-0F4C81)
-![Tests](https://img.shields.io/badge/pytest-9%2F9%20passing-16A34A)
+![Tests](https://img.shields.io/badge/pytest-15%2F15%20passing-16A34A)
 ![Status](https://img.shields.io/badge/verification-Literature--Reconciled-0072B2)
 ![License](https://img.shields.io/badge/license-MIT-4B5563)
 [![CI](https://github.com/rj553483-sys/tokamak-fusion-architecture-001/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/tokamak-fusion-architecture-001/actions/workflows/python-test.yml)
@@ -68,7 +68,7 @@ $$B_{\mathrm{peak}} = B_0 \frac{R_0}{R_0 - a - \Delta_{\mathrm{inb}}}, \qquad f_
 pip install -r requirements.txt
 pip install -e . --no-deps           # editable install of the src/ package (pyproject.toml)
 python -m src.constants_loader        # shared-constants schema + solver-parameter consistency report
-python -m pytest -v                             # 9/9 physics & margin tests
+python -m pytest -v                             # 15/15 physics, margin & peer-benchmark tests
 python src/reactor_system_model.py    # Print verified design point JSON
 python scripts/generate_figures.py    # Regenerate 300-DPI PNG + vector SVG figures
 python scripts/build_docs.py          # Rebuild journal-grade PDF deliverables

@@ -1,5 +1,20 @@
 # Changelog
 
+## Peer-Reviewed Benchmark Dataset - 2026-12-24
+
+### Added
+- **`data/peer_benchmarks.json`**: verified published design-point reference tables, kept strictly separate from the implemented ARC-class model (`a = 1.10 m`):
+  - ARC, Sorbom et al. (2015), *Fusion Eng. Des.* 100, 378-405, doi:10.1016/j.fusengdes.2015.07.008 (Table 1: `R0 = 3.3 m`, `a = 1.13 m`, `B0 = 9.2 T`, `Bmax = 23 T`, `Ip = 7.8 MA`, `q95 = 7.2`, `Pf = 525 MW`, `Pnet = 190 MW`, ...).
+  - ARC power exhaust, Kuang et al. (2018), *Fusion Eng. Des.* 137, 221-242, doi:10.1016/j.fusengdes.2018.09.007 (`Ip = 8.0 MA`, `Q = 13.6`, divertor power balance).
+  - SPARC V2, Creely et al. (2020), *J. Plasma Phys.* 86, 865860502, doi:10.1017/S0022377820001257 (Tables 1-2).
+  - SPARC physics basis, Rodriguez-Fernandez et al. (2022), *Nucl. Fusion* 62, 042003, doi:10.1088/1741-4326/ac1654 (Table 1).
+  - ITER baseline (`R0 = 6.2 m`, `a = 2.0 m`, `B0 = 5.3 T`, `Ip = 15 MA`, 500 MW, `Q = 10`), from Creely et al. (2020) Table 1 ITER column and Bigot (2019), *Nucl. Fusion* 59, 112001, doi:10.1088/1741-4326/ab0f84.
+- **`tests/test_peer_benchmarks.py`** (6 tests): checks reference-data integrity and separation, compares solver outputs with the published ARC/SPARC/ITER values (differences are printed, not forced to agree), confirms the repo Greenwald/Troyon formulae reproduce the published ARC (`f_G = 0.67`, `beta_N = 2.59`) and SPARC (`f_G = 0.37`) fractions, and explicitly logs the `a = 1.10 m` vs `a = 1.13 m` ARC delta (`Ip` 11.655 -> 12.300 MA, `B_peak` 22.489 -> 23.000 T with the fixed 0.85 m inboard build).
+- No solver code or solver output was changed. Test count: 9 -> 15.
+
+### Known issue (documented, not changed in this commit)
+- `data/reactor_design_point.csv` still lists the legacy pre-v2.0.0 hybrid values (`B0 = 12.2 T`, `Ip = 15.4557 MA`, `q95 = 3.2`) rather than the reconciled design point (`B0 = 9.2 T`, `Ip = 11.6551 MA`, `q_cyl = 3.2`, `q95 = 4.383`) in `data/system_verification.json`.
+
 ## Repository Metadata Polish - 2026-12-24
 
 - Added live GitHub Actions CI badge to `README.md`.

@@ -1,0 +1,186 @@
+{
+  "schema": "peer_benchmarks",
+  "schema_version": "1.0.0",
+  "repository": "rj553483-sys/tokamak-fusion-architecture-001",
+  "created": "2026-12-24",
+  "purpose": "Verified published design-point reference tables for ARC, SPARC and the ITER baseline, kept strictly separate from the implemented ARC-class model (a = 1.10 m). Values were transcribed from the published full texts (tables/abstracts as cited per value). Nothing here is an output of, or an input to, src/reactor_system_model.py.",
+  "verification_note": "Bibliographic metadata checked against Crossref/OpenAlex; numerical values checked against the published PDF full text (arXiv:1409.3540v2 for ARC; White Rose published version for Creely et al. 2020; IOP published version for Rodriguez-Fernandez et al. 2022; arXiv:1809.10555 for Kuang et al. 2018).",
+  "implemented_model_reference": {
+    "description": "Implemented ARC-class design point of this repository (NOT a published reference). Listed only so the separation is explicit.",
+    "source_files": [
+      "src/reactor_system_model.py",
+      "data/system_verification.json"
+    ],
+    "R0_m": 3.3,
+    "a_m": 1.1,
+    "B0_T": 9.2,
+    "kappa": 1.85,
+    "delta": 0.33,
+    "q_cyl": 3.2,
+    "q95_toroidal": 4.383,
+    "Ip_MA": 11.6551,
+    "radial_build_inboard_m": 0.85,
+    "n_e20": 1.8,
+    "beta_t_pct": 2.4,
+    "P_fusion_MW": 550,
+    "Q_gain_imposed": 11,
+    "P_elec_net_MW": 222.12,
+    "TBR_imposed": 1.18
+  },
+  "references": {
+    "ARC_Sorbom_2015": {
+      "machine": "ARC (affordable, robust, compact) FNSF / pilot plant concept",
+      "citation": "Sorbom, B.N. et al. (2015) ARC: A compact, high-field, fusion nuclear science facility and demonstration power plant with demountable magnets. Fusion Engineering and Design 100, 378-405.",
+      "doi": "10.1016/j.fusengdes.2015.07.008",
+      "open_full_text": "https://arxiv.org/abs/1409.3540",
+      "abstract_note": "The abstract rounds the minor radius to 1.1 m ('a major radius of 3.3 m, a minor radius of 1.1 m, and an on-axis magnetic field of 9.2 T'); Table 1 gives a = 1.13 m.",
+      "values": {
+        "R0_m": 3.3,
+        "a_m": 1.13,
+        "kappa": 1.84,
+        "plasma_volume_m3": 141,
+        "B0_T": 9.2,
+        "B_peak_on_coil_T": 23,
+        "Ip_MA": 7.8,
+        "bootstrap_fraction": 0.63,
+        "P_fusion_MW": 525,
+        "P_thermal_total_MW": 708,
+        "thermal_efficiency": 0.4,
+        "P_electric_total_MW": 283,
+        "P_electric_net_MW": 190,
+        "P_LHCD_MW": 25,
+        "P_ICRF_MW": 13.6,
+        "Q_electric": 3,
+        "Q_plasma_abstract": 13.6,
+        "TBR_table": 1.1,
+        "T_avg_keV": 14,
+        "n_avg_1e20_m3": 1.3,
+        "T_axis_keV": 27,
+        "n_axis_1e20_m3": 1.8,
+        "greenwald_fraction": 0.67,
+        "beta_toroidal_pct": 1.9,
+        "beta_N": 2.59,
+        "q95": 7.2,
+        "q_edge_qa": 4.7,
+        "q_min": 3.5,
+        "neutron_wall_loading_MW_m2": 2.5,
+        "tau_E_s": 0.64,
+        "H98_y2": 1.8
+      },
+      "value_sources": "Table 1 unless noted; Q_plasma_abstract from the abstract."
+    },
+    "ARC_Kuang_2018_power_exhaust": {
+      "machine": "ARC (divertor / power exhaust design study on the original ARC design)",
+      "citation": "Kuang, A.Q. et al. (2018) Conceptual design study for heat exhaust management in the ARC fusion pilot plant. Fusion Engineering and Design 137, 221-242.",
+      "doi": "10.1016/j.fusengdes.2018.09.007",
+      "open_full_text": "https://arxiv.org/abs/1809.10555",
+      "values": {
+        "R0_m": 3.3,
+        "Ip_MA": 8,
+        "kappa": 1.8,
+        "triangularity": 0.375,
+        "P_fusion_MW": 525,
+        "Q_gain": 13.6,
+        "P_alpha_MW": 105,
+        "P_aux_MW": 38.6,
+        "core_radiation_fraction": 0.35,
+        "P_divertor_surfaces_MW": 93,
+        "divertor_surface_area_both_divertors_m2": 66,
+        "avg_radiative_surface_heat_flux_MW_m2": 1.4
+      },
+      "value_sources": "Section 3 text (Ip 8.0 MA, R0 3.3 m, kappa 1.8, triangularity 0.375) and Table 8 (power exhaust summary)."
+    },
+    "SPARC_Creely_2020": {
+      "machine": "SPARC V2 (compact high-field D-T tokamak)",
+      "citation": "Creely, A.J. et al. (2020) Overview of the SPARC tokamak. Journal of Plasma Physics 86(5), 865860502.",
+      "doi": "10.1017/S0022377820001257",
+      "open_full_text": "https://eprints.whiterose.ac.uk/166980/",
+      "values": {
+        "R0_m": 1.85,
+        "a_m": 0.57,
+        "inverse_aspect_ratio": 0.31,
+        "B0_T": 12.2,
+        "Ip_MA": 8.7,
+        "kappa_sep": 1.97,
+        "delta_sep": 0.54,
+        "P_aux_max_MW": 25,
+        "flattop_s": 10,
+        "flux_swing_Wb": 42,
+        "P_fusion_MW": 140,
+        "Q": 11,
+        "full_field_H_mode": {
+          "q_star_uckan": 3.05,
+          "H98_y2": 1,
+          "tau_E_s": 0.77,
+          "P_RF_MW": 11.1,
+          "T_e_avg_keV": 7.3,
+          "n_e_avg_1e20_m3": 3.1,
+          "greenwald_fraction": 0.37,
+          "beta": 0.012,
+          "beta_N": 1,
+          "P_fusion_MW": 140,
+          "Q": 11
+        }
+      },
+      "value_sources": "Table 1 (SPARC V2 machine parameters) and Table 2 (full-field H-mode column)."
+    },
+    "SPARC_RodriguezFernandez_2022": {
+      "machine": "SPARC (physics basis)",
+      "citation": "Rodriguez-Fernandez, P. et al. (2022) Overview of the SPARC physics basis towards the exploration of burning-plasma regimes in high-field, compact tokamaks. Nuclear Fusion 62, 042003.",
+      "doi": "10.1088/1741-4326/ac1654",
+      "values": {
+        "B0_T": 12.2,
+        "Ip_MA": 8.7,
+        "R0_m": 1.85,
+        "a_m": 0.57,
+        "kappa_sep": 1.97,
+        "kappa_a": 1.75,
+        "delta_sep": 0.54,
+        "P_ICRF_max_MW": 25,
+        "n_e_avg_1e20_m3": 3.1,
+        "flattop_s": 10,
+        "flux_swing_Wb": 42,
+        "q_star_uckan": 3.05,
+        "greenwald_fraction": 0.37,
+        "P_fusion_MW_abstract": 140,
+        "Q_abstract": 11
+      },
+      "value_sources": "Table 1; P_fusion and Q from the abstract."
+    },
+    "ITER_baseline": {
+      "machine": "ITER baseline (inductive Q = 10 scenario)",
+      "citation_primary": "Bigot, B. (2019) Progress toward ITER's First Plasma. Nuclear Fusion 59, 112001. doi:10.1088/1741-4326/ab0f84 (500 MW fusion power with Q = 10 for > 300 s; 15 MA, 5.3 T).",
+      "citation_geometry": "Creely, A.J. et al. (2020) Overview of the SPARC tokamak. Journal of Plasma Physics 86(5), 865860502. doi:10.1017/S0022377820001257, Table 1 (ITER column).",
+      "citation_physics_basis": "Shimada, M. et al. (2007) Progress in the ITER Physics Basis, Chapter 1: Overview and summary. Nuclear Fusion 47, S1-S17. doi:10.1088/0029-5515/47/6/S01 (bibliographic record verified; full text not retrieved in this pass, so no values are transcribed from it).",
+      "values": {
+        "R0_m": 6.2,
+        "a_m": 2,
+        "inverse_aspect_ratio": 0.32,
+        "B0_T": 5.3,
+        "Ip_MA": 15,
+        "kappa_sep": 1.85,
+        "delta_sep": 0.48,
+        "P_aux_max_MW": 73,
+        "flattop_s": 400,
+        "flux_swing_Wb": 277,
+        "P_fusion_MW": 500,
+        "Q": 10
+      },
+      "value_sources": "R0, a, B0, Ip, kappa_sep, delta_sep, P_aux, flattop, flux swing, P_fusion, Q: Creely et al. 2020 Table 1 ITER column. P_fusion 500 MW, Q = 10, 15 MA, 5.3 T independently confirmed in Bigot 2019."
+    }
+  },
+  "operational_limits_used_by_repo": {
+    "greenwald_fraction_max": {
+      "value": 0.85,
+      "note": "Repository operational bound; Greenwald, M. (2002) Density limits in toroidal plasmas. PPCF 44, R27-R53, doi:10.1088/0741-3335/44/8/201."
+    },
+    "troyon_beta_N_no_wall_max": {
+      "value": 2.8,
+      "note": "Repository no-wall limit; Troyon, F. et al. (1984) MHD-limits to plasma confinement. PPCF 26, 209-215, doi:10.1088/0741-3335/26/1A/319."
+    },
+    "rebco_peak_field_max_T": {
+      "value": 23,
+      "note": "Sorbom et al. 2015 Table 1 peak on-coil field Bmax = 23 T."
+    }
+  }
+}
