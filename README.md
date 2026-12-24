@@ -1,7 +1,7 @@
 # Tokamak Fusion Architecture 001 (`Fusion-Arch-001`)
 
 ![Version](https://img.shields.io/badge/version-2.0.0-0F4C81)
-![Tests](https://img.shields.io/badge/pytest-4%2F4%20passing-16A34A)
+![Tests](https://img.shields.io/badge/pytest-9%2F9%20passing-16A34A)
 ![Status](https://img.shields.io/badge/verification-Peer--Reviewed%20Reconciled-0072B2)
 ![License](https://img.shields.io/badge/license-MIT-4B5563)
 
@@ -9,6 +9,10 @@
 > **Author:** Jacob James Rasmussen (CVTC STEM Division; ORCID: `0009-0009-7084-6523`)  
 > **Target Journal:** *Fusion Engineering and Design* (Elsevier)
 
+> [!NOTE]
+> **Scope & Status:** Tier 2 — 0D Systems Screening Model (ARC-class tokamak design point). **Validity boundary:** 0D systems-code screening (scaling laws, peak-field, Greenwald/Troyon margins, power balance). It is **not** a 3D equilibrium/transport or engineering FEM analysis and makes no claim of experimental validation.
+> **Licensing:** source code, tests and build scripts are released under the **MIT License** (`LICENSE`); manuscript prose, tables and figures are licensed under **CC BY 4.0** unless stated otherwise.
+> **Shared constants:** solver parameters are checked against `data/shared_physical_constants.json` (schema v2.1.0) by `src/constants_loader.py` and `tests/test_shared_constants.py`; the implemented ARC-class design point `a = 1.10 m` is recorded separately from the published ARC minor radius `a = 1.13 m` (Sorbom et al. 2015).
 ---
 
 ## Executive Summary & v2.0.0 Physics Reconciliations
@@ -61,7 +65,9 @@ $$B_{\mathrm{peak}} = B_0 \frac{R_0}{R_0 - a - \Delta_{\mathrm{inb}}}, \qquad f_
 
 ```bash
 pip install -r requirements.txt
-pytest -v                             # 4/4 physics & margin tests
+pip install -e . --no-deps           # editable install of the src/ package (pyproject.toml)
+python -m src.constants_loader        # shared-constants schema + solver-parameter consistency report
+python -m pytest -v                             # 9/9 physics & margin tests
 python src/reactor_system_model.py    # Print verified design point JSON
 python scripts/generate_figures.py    # Regenerate 300-DPI PNG + vector SVG figures
 python scripts/build_docs.py          # Rebuild journal-grade PDF deliverables
@@ -77,3 +83,11 @@ python scripts/build_docs.py          # Rebuild journal-grade PDF deliverables
 
 > **Binary artifacts:** The repository tracks the vector SVG figures. The 300-DPI PNG figures and the `docs/*.pdf` manuscript deliverables are generated locally with the commands above (`scripts/build_docs.py` embeds the committed SVG figures) and are included in the accompanying release archive.
 - **References (DOIs):** Sorbom et al. (2015) `10.1016/j.fusengdes.2015.07.008`; Creely et al. (2020) `10.1017/S0022377820001257`; Greenwald (2002) `10.1088/0741-3335/44/8/201`; Troyon et al. (1984) `10.1088/0741-3335/26/1A/319`.
+- `pyproject.toml` — packaging metadata (setuptools, Python >= 3.10, CI baseline 3.12) enabling `pip install -e .`
+- `src/constants_loader.py`, `tests/test_shared_constants.py` — shared-constants schema and solver-parameter consistency checks
+- `.gitignore` — ignores caches, virtual environments, and locally generated `docs/*.pdf` and `figures/*_300dpi.png`
+
+## Artifact Policy & Licensing
+- **Generated binaries:** compiled `docs/*.pdf` deliverables and 300-DPI `figures/*_300dpi.png` figures are intentionally not tracked in git (see `.gitignore`). They are generated locally and deterministically from source with `python scripts/build_docs.py` and `python scripts/generate_figures.py`, and are distributed through the release archives.
+- **Licensing:** MIT for code (`LICENSE`); CC BY 4.0 for manuscript prose, tables and figures.
+- **Citation:** see `CITATION.cff` (ORCID `0009-0009-7084-6523`). No Zenodo DOI has been minted yet.
