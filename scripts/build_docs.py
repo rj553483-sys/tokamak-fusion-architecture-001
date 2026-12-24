@@ -35,7 +35,7 @@ def build_main_manuscript():
 <h1 class="paper-title">System Architecture and Multi-Physics Design of a Compact High-Field ARC-Class Tokamak Fusion Reactor</h1>
 <div class="author-block">
   <strong>Jacob J. Rasmussen</strong> &nbsp;|&nbsp; ORCID: 0009-0009-7084-6523<br/>
-  Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA
+  Independent Researcher, Wisconsin, USA
 </div>
 
 <div class="abstract-box">
@@ -141,7 +141,7 @@ def build_supplementary():
   <span>v3.0.0 | December 24, 2026</span>
 </div>
 <h1 class="paper-title">Supplementary Information: Mathematical Derivations, Legacy-Hybrid Audit &amp; Verification Suite</h1>
-<div class="author-block"><strong>Jacob J. Rasmussen</strong> (Independent Researcher, CVTC STEM Division, Wisconsin, USA; ORCID: 0009-0009-7084-6523)</div>
+<div class="author-block"><strong>Jacob J. Rasmussen</strong> (Independent Researcher, Wisconsin, USA; ORCID: 0009-0009-7084-6523)</div>
 
 <h2>S1. Derivation of the Legacy ARC/SPARC Hybridization Conflict</h2>
 <p>In the pre-reconciliation v1.0 baseline, an ARC-scale major radius (<em>R</em><sub>0</sub> = 3.30 m, <em>a</em> = 1.10 m) was paired with a SPARC-scale on-axis toroidal field (<em>B</em><sub>0</sub> = 12.2 T). By Amp&egrave;re's law in axisymmetric toroidal geometry, the vacuum toroidal field varies strictly as 1/<em>R</em>. Given an inboard build &Delta;<sub>inb</sub> = 0.85 m, the inner TF leg sits at <em>R</em><sub>inb</sub> = 1.35 m:</p>
@@ -196,7 +196,7 @@ def build_cover_letter():
 <span class="meta-short">Cover Letter</span>
 <div class="letter-head">
   <strong style="font-size:12pt;color:#0B1F3A;">Jacob J. Rasmussen</strong><br/>
-  Independent Researcher, CVTC STEM Division (Chippewa Valley Technical College), Wisconsin, USA | ORCID: 0009-0009-7084-6523<br/>
+  Independent Researcher, Wisconsin, USA | ORCID: 0009-0009-7084-6523<br/>
   Date: December 24, 2026
 </div>
 <p><strong>To the Editor-in-Chief,</strong><br/><em>Fusion Engineering and Design</em> (Elsevier)</p>
