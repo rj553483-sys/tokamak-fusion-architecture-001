@@ -1,11 +1,18 @@
 # Tokamak Fusion Architecture 001 (`Fusion-Arch-001`)
 
+<!-- SCOPE-BOX-START -->
+> **Scope & Limitations (v3.0.1 — 0-D Systems-Code Screening):**
+> - **Claim tested:** Whether an ARC-class compact tokamak ($R_0 = 3.30\text{ m}$, $a = 1.13\text{ m}$, $B_0 = 9.20\text{ T}$, $R_{\mathrm{inb}} = 1.32\text{ m}$) closes 0-D Bosch–Hale power balance, IPB98(y,2) confinement, and inboard REBCO field/hoop-stress bounds.
+> - **Not proven:** 3-D Monte Carlo neutronics/TBR (TBR $\ge 1.1$ is an assumed Sorbom et al. target), 2-D/3-D MHD equilibrium or transport, or full balance-of-plant engineering.
+> - **What would falsify it:** 1.5-D transport or 3-D OpenMC neutronics showing that $H_{98} = 1.8$ or TBR $\ge 1.1$ cannot be sustained within the 0.85 m inboard radial build.
+<!-- SCOPE-BOX-END -->
+
 ![Version](https://img.shields.io/badge/version-3.0.0-0F4C81)
 ![Tests](https://img.shields.io/badge/pytest-19%2F19%20passing-16A34A)
 ![Status](https://img.shields.io/badge/verification-Self--Consistent%200D%20ARC-0072B2)
 ![License](https://img.shields.io/badge/license-MIT-4B5563)
 [![CI](https://github.com/rj553483-sys/tokamak-fusion-architecture-001/actions/workflows/python-test.yml/badge.svg)](https://github.com/rj553483-sys/tokamak-fusion-architecture-001/actions/workflows/python-test.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610740.svg)](https://doi.org/10.5281/zenodo.25610740) | Concept DOI: [`10.5281/zenodo.25610739`](https://doi.org/10.5281/zenodo.25610739)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25610739.svg)](https://doi.org/10.5281/zenodo.25610739) | Concept DOI: [`10.5281/zenodo.25610739`](https://doi.org/10.5281/zenodo.25610739)
 
 > **Paper VII:** *"System Architecture and Multi-Physics Design of a Compact High-Field ARC-Class Tokamak Fusion Reactor"*  
 > **Author:** Jacob J. Rasmussen — Independent Researcher, Wisconsin, USA (ORCID: `0009-0009-7084-6523`)  
@@ -18,7 +25,7 @@
 
 ---
 
-## Executive Summary & v3.0.0 First-Principles Physics Reconciliations
+## Executive Summary & v3.0.1 First-Principles Physics Reconciliations
 
 Version **3.0.0** expels all imposed performance outputs (`P_fus = 550 MW`, `Q = 11`, `TBR = 1.18`), hard-coded structural stresses, stale legacy CSV rows, and blanket mislabeling, replacing them with a **self-consistent 0-D plasma physics solver**:
 
@@ -41,9 +48,9 @@ $$I_p = \frac{5 a^2 B_0}{R_0 q_{\mathrm{cyl}}}\left(\frac{1 + \kappa^2}{2}\right
 
 ---
 
-## Verified v3.0.0 Design Point (`data/system_verification.json` & `data/reactor_design_point.csv`)
+## Verified v3.0.1 Design Point (`data/system_verification.json` & `data/reactor_design_point.csv`)
 
-| Parameter | Symbol | v3.0.0 Computed Value | Published ARC (Sorbom 2015 Table 1) | Status |
+| Parameter | Symbol | v3.0.1 Computed Value | Published ARC (Sorbom 2015 Table 1) | Status |
 | :--- | :---: | :---: | :---: | :---: |
 | Major / Minor Radius | $R_0 / a$ | `3.30 m` / `1.13 m` | `3.3 m` / `1.13 m` | MATCH |
 | On-Axis / Peak Inboard Field | $B_0 / B_{\mathrm{peak}}$ | `9.20 T` / `23.000 T` | `9.2 T` / `23 T` ($\le 23\text{ T}$) | PASS |
@@ -81,7 +88,7 @@ pip install -r requirements.txt
 pip install -e . --no-deps           # editable install of the src/ package (pyproject.toml)
 python -m src.constants_loader        # shared-constants schema (v2.1.0) + solver consistency report
 python -m pytest -v                   # 19/19 physics, Bosch-Hale, IPB98(y,2), CSV-drift & peer tests
-python src/reactor_system_model.py    # Print verified v3.0.0 self-consistent design point JSON
+python src/reactor_system_model.py    # Print verified v3.0.1 self-consistent design point JSON
 python scripts/generate_figures.py    # Regenerate deterministic vector SVG + 300-DPI PNG figures
 python scripts/build_docs.py          # Rebuild journal-grade PDF deliverables
 ```
